@@ -4,13 +4,18 @@ import javax.swing.*;
 import javax.swing.text.JTextComponent;
 
 import telemetryParser.ibtContainer;
-import telemetryParser.ibtInterfacer;
+import telemetryParser.ibtInterface;
 
 import java.awt.*;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.util.ArrayList;
 
 public class analysisInterface {
+
+    private static int ibtInterfaceIndex = 0;
+    private static ArrayList<ibtInterface> ibtInterfacesList = new ArrayList<ibtInterface>();
+    
 
     public static void analysisInterface() {
 
@@ -34,6 +39,9 @@ public class analysisInterface {
         fileChooser.addActionListener(e -> {
             File result = fileChooser.getSelectedFile();
             if (fileSelector(result)) {
+                ibtInterfacesList.add(new telemetryParser.ibtInterface(result, ibtInterfaceIndex));
+                ibtInterfacesList.get(ibtInterfaceIndex).printAllVariables();
+                ++ibtInterfaceIndex;
                 fileValidityText.setText("valid");
                 fileChooser.setVisible(false);
             } else {
@@ -49,7 +57,6 @@ public class analysisInterface {
                 fileChooser.setVisible(true);
             } else {
                 fileChooser.setVisible(false);
-
             }
         });
 
@@ -70,10 +77,7 @@ public class analysisInterface {
 
     public static boolean fileSelector(File file) {
 
-        System.out.println(file);
-
         if (file.toString().endsWith(".ibt")) {
-            ibtContainer.addIbtFile(file);
             return true;
         } else {
             return false;
