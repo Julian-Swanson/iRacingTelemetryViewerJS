@@ -9,6 +9,7 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashMap;
 
 /*
 
@@ -24,7 +25,7 @@ public class ibtInterface {
     private int interfaceID;
     private File file;
 
-    //File Header Offsets
+    // File Header Offsets
 
     private static final int versionInt = 0;
     private static final int tickRateInt = 8;
@@ -36,7 +37,7 @@ public class ibtInterface {
     private static final int dataStartInt = 52;
     private static final int numFramesInt = 140;
 
-    //Byte Sizes
+    // Byte Sizes
 
     private static final int typeByteSize = 4;
     private static final int offsetByteSize = 4;
@@ -46,7 +47,7 @@ public class ibtInterface {
     private static final int descriptionByteSize = 64;
     private static final int unitByteSize = 32;
 
-    //Variable Header Relative Offsets
+    // Variable Header Relative Offsets
 
     private static final int typeRelativeOffset = 0;
     private static final int offsetWithinFrameRelativeOffset = 4;
@@ -56,7 +57,15 @@ public class ibtInterface {
     private static final int descriptionRelativeOffset = 48;
     private static final int unitRelativeOffset = 112;
 
-    // necessary variables
+    // Misc
+
+    private static final int boolTypeInt = 1;
+    private static final int intTypeInt = 2;
+    private static final int thirtyTwoBitInt = 3;
+    private static final int floatTypeInt = 4;
+    private static final int longTypeInt = 5;
+
+    // Necessary Variables
 
     private int version;
     private int tickRate;
@@ -69,6 +78,10 @@ public class ibtInterface {
     private int numFrames;
 
     private ByteBuffer buffer;
+
+    //Variable HashTable
+
+    HashMap<String, ibtVariable> ibtVariableHashMap = new HashMap<>();
 
     public ibtInterface(File inputFile, int iD) {
 
@@ -106,14 +119,14 @@ public class ibtInterface {
         dataStart = buffer.getInt(dataStartInt);
         numFrames = buffer.getInt(numFramesInt);
 
-        System.out.println(getSessionInfo());
+        createAllIBTVariables();
 
     }
 
     public int getIndex() {
         return interfaceID;
     }
-    
+
     public String getSessionInfo() {
         return (String) decodeBytes(sessionInfoLength, sessionInfoOffset);
     }
@@ -148,40 +161,61 @@ public class ibtInterface {
 
     }
 
-    public Object getVariableInfo(int i, int infoRelativeOffset, int infoByteSize) {
+    public Object getVariableInfo(int varOffSet, int infoRelativeOffset, int infoByteSize) {
 
-        int position = (144 * i) + infoRelativeOffset;
+        int position = (144 * varOffSet) + infoRelativeOffset;
 
         return decodeBytes(infoByteSize, position);
 
     }
 
-    public float getVariableValueAtFrame(int frame, int varOffSet) {
+    public ibtVariable stringToIBTVariable(String string) {
 
-        return buffer.getFloat(dataStart + (frame * frameSize) + varOffSet);
+        return ibtVariableHashMap.get(string);
 
     }
 
+    public Object getVariableValueAtFrame(int frame, ibtVariable variable) {
 
+        // Needs a way to understand whether to get a float, int, string or whatever
+        // else
+        // Use the variable type to then get which one to use
 
-    public void printAllVariables() {
+        int typeIndex = variable.getType();
+
+        int position = dataStart + (frame * frameSize) + variable.getOffsetFrame();
+
+        Object result = null;
+
+        if (typeIndex == boolTypeInt) {
+            result = buffer.get(position);
+        } else if (typeIndex == intTypeInt || typeIndex == thirtyTwoBitInt) {
+            result = buffer.getInt(position);
+        } else if (typeIndex == floatTypeInt) {
+            result = buffer.getFloat(position);
+        } else if (typeIndex == longTypeInt) {
+            result = buffer.getLong(position);
+        }
+
+        return result;
+
+    }
+
+    public void createAllIBTVariables() {
 
         for (int i = 0; i < numVariables; i++) {
 
-            Object nameString = getVariableInfo(i, nameRelativeOffset, nameByteSize);
-            Object descriptionString = getVariableInfo(i, descriptionRelativeOffset, descriptionByteSize);
-            Object type = getVariableInfo(i, typeRelativeOffset, typeByteSize);
-            Object unit = getVariableInfo(i, unitRelativeOffset, unitByteSize);
-            Object offsetFrame = getVariableInfo(i, offsetWithinFrameRelativeOffset, offsetByteSize);
-            Object elementCount = getVariableInfo(i, elementCountRelativeOffset, countByteSize);
-            Object countRepTime = getVariableInfo(i, countRepresentsTimeRelativeOffset,
+            String nameString = (String) getVariableInfo(i, nameRelativeOffset, nameByteSize);
+            String descriptionString = (String) getVariableInfo(i, descriptionRelativeOffset, descriptionByteSize);
+            int type = (int) getVariableInfo(i, typeRelativeOffset, typeByteSize);
+            String unit = (String) getVariableInfo(i, unitRelativeOffset, unitByteSize);
+            int offsetFrame = (int) getVariableInfo(i, offsetWithinFrameRelativeOffset, offsetByteSize);
+            int elementCount = (int) getVariableInfo(i, elementCountRelativeOffset, countByteSize);
+            int countRepTime = (int) getVariableInfo(i, countRepresentsTimeRelativeOffset,
                     countRepresentsTimeByteSize);
 
-            System.out.println(String.format(
-                    "%s | %s | %s | Type: %s | Unit: %s | OffsetFrame: %s | Element count %s | CountRepTime %s",
-                    i, nameString, descriptionString, type, unit, offsetFrame, elementCount, countRepTime));
+            ibtVariableHashMap.put(nameString, new ibtVariable(nameString, descriptionString, type, unit, offsetFrame, elementCount, countRepTime));
 
-            System.out.println("");
         }
 
     }
