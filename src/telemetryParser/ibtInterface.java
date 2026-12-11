@@ -28,6 +28,8 @@ public class ibtInterface {
 
     private static final int versionInt = 0;
     private static final int tickRateInt = 8;
+    private static final int sessionInfolenInt = 16;
+    private static final int sessionInfoOffsetInt = 20;
     private static final int numVariablesInt = 24;
     private static final int varHeaderOffSetInt = 28;
     private static final int frameSizeInt = 36;
@@ -60,7 +62,8 @@ public class ibtInterface {
     private int tickRate;
     private int numVariables;
     private int varHeaderOffSet;
-
+    private int sessionInfoLength;
+    private int sessionInfoOffset;
     private int frameSize;
     private int dataStart;
     private int numFrames;
@@ -95,23 +98,25 @@ public class ibtInterface {
         version = buffer.getInt(versionInt);
         tickRate = buffer.getInt(tickRateInt);
         numVariables = buffer.getInt(numVariablesInt);
+        sessionInfoLength = buffer.getInt(sessionInfolenInt);
+        sessionInfoOffset = buffer.getInt(sessionInfoOffsetInt);
         varHeaderOffSet = buffer.getInt(varHeaderOffSetInt);
 
         frameSize = buffer.getInt(frameSizeInt);
         dataStart = buffer.getInt(dataStartInt);
         numFrames = buffer.getInt(numFramesInt);
 
+        System.out.println(getSessionInfo());
+
     }
 
     public int getIndex() {
         return interfaceID;
     }
-
     
-    public String getSessionName() {
-        return "";
+    public String getSessionInfo() {
+        return (String) decodeBytes(sessionInfoLength, sessionInfoOffset);
     }
-
 
     public Object decodeBytes(int infoTypeByteSize, int relativeOffSetVar) {
 

@@ -16,7 +16,6 @@ public class analysisInterface {
     private static int ibtInterfaceIndex = 0;
     private static ArrayList<ibtInterface> ibtInterfacesList = new ArrayList<ibtInterface>();
     
-
     public static void analysisInterface() {
 
         JFrame frame = new JFrame("Telemetry Analysis");
@@ -40,7 +39,6 @@ public class analysisInterface {
             File result = fileChooser.getSelectedFile();
             if (fileSelector(result)) {
                 ibtInterfacesList.add(new telemetryParser.ibtInterface(result, ibtInterfaceIndex));
-                ibtInterfacesList.get(ibtInterfaceIndex).printAllVariables();
                 ++ibtInterfaceIndex;
                 fileValidityText.setText("valid");
                 fileChooser.setVisible(false);
