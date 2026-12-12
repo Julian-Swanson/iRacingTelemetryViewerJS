@@ -18,7 +18,7 @@ which can be used for a variety of different things. This just serves as a way t
 
 */
 
-public class ibtInterface {
+public class IBTInterface {
 
     // InterfaceID
 
@@ -81,9 +81,11 @@ public class ibtInterface {
 
     //Variable HashTable
 
-    HashMap<String, ibtVariable> ibtVariableHashMap = new HashMap<>();
+    HashMap<String, IBTVariable> ibtVariableHashMap = new HashMap<>();
 
-    public ibtInterface(File inputFile, int iD) {
+    //Constructor
+
+    public IBTInterface(File inputFile, int iD) {
 
         interfaceID = iD;
         file = inputFile;
@@ -169,16 +171,17 @@ public class ibtInterface {
 
     }
 
-    public ibtVariable stringToIBTVariable(String string) {
+    public IBTVariable stringToIBTVariable(String string) {
 
         return ibtVariableHashMap.get(string);
 
     }
 
-    public Object getVariableValueAtFrame(int frame, ibtVariable variable) {
+    public Object getVariableValueAtFrame(int frame, IBTVariable variable) {
 
         // Needs a way to understand whether to get a float, int, string or whatever
         // else
+
         // Use the variable type to then get which one to use
 
         int typeIndex = variable.getType();
@@ -211,13 +214,12 @@ public class ibtInterface {
             String unit = (String) getVariableInfo(i, unitRelativeOffset, unitByteSize);
             int offsetFrame = (int) getVariableInfo(i, offsetWithinFrameRelativeOffset, offsetByteSize);
             int elementCount = (int) getVariableInfo(i, elementCountRelativeOffset, countByteSize);
-            int countRepTime = (int) getVariableInfo(i, countRepresentsTimeRelativeOffset,
+            boolean countRepTime = (boolean) getVariableInfo(i, countRepresentsTimeRelativeOffset,
                     countRepresentsTimeByteSize);
 
-            ibtVariableHashMap.put(nameString, new ibtVariable(nameString, descriptionString, type, unit, offsetFrame, elementCount, countRepTime));
+            ibtVariableHashMap.put(nameString, new IBTVariable(nameString, descriptionString, type, unit, offsetFrame, elementCount, countRepTime));
 
         }
-
     }
 
 }

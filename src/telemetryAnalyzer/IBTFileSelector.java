@@ -4,26 +4,33 @@ import javax.swing.*;
 import javax.swing.text.JTextComponent;
 
 import telemetryParser.ibtContainer;
-import telemetryParser.ibtInterface;
+import telemetryParser.IBTInterface;
 
 import java.awt.*;
 import java.awt.event.ActionListener;
 import java.io.File;
 import java.util.ArrayList;
 
-public class analysisInterface {
+public class IBTFileSelector {
 
     private static int ibtInterfaceIndex = 0;
-    private static ArrayList<ibtInterface> ibtInterfacesList = new ArrayList<ibtInterface>();
+    private static ArrayList<IBTInterface> ibtInterfacesList = new ArrayList<IBTInterface>();
     
-    public static void analysisInterface() {
+    public static void IBTFileSelector() {
+
+        //frame
 
         JFrame frame = new JFrame("Telemetry Analysis");
         frame.setSize(900, 900);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
+        //example panel
+
         JPanel panel = new JPanel();
-        panel.setBorder(null);
+        panel.setBounds(0, 0, 200, 900);
+        panel.setBackground(Color.BLUE);
+
+        //File Selector
 
         JLabel fileInsertText = new JLabel();
         fileInsertText.setSize(100, 100);
@@ -38,7 +45,7 @@ public class analysisInterface {
         fileChooser.addActionListener(e -> {
             File result = fileChooser.getSelectedFile();
             if (fileSelector(result)) {
-                ibtInterfacesList.add(new telemetryParser.ibtInterface(result, ibtInterfaceIndex));
+                ibtInterfacesList.add(new telemetryParser.IBTInterface(result, ibtInterfaceIndex));
                 ++ibtInterfaceIndex;
                 fileValidityText.setText("valid");
                 fileChooser.setVisible(false);

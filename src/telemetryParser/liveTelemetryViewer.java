@@ -3,6 +3,6 @@ package telemetryParser;
 
 
 
-public class liveTelemetryViewer {
+public class LiveTelemetryViewer {
     
 }

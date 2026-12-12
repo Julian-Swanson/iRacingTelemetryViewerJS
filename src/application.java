@@ -1,13 +1,13 @@
 import telemetryAnalyzer.*;
 import telemetryParser.*;
 
-public class application {
+public class Application {
     
     public static void main(String[] args) {
         
-        analysisInterface analysisInterface = new analysisInterface();
+        IBTFileSelector ibtFileSelector = new IBTFileSelector();
 
-        analysisInterface.analysisInterface();
+        ibtFileSelector.IBTFileSelector();
 
         
 

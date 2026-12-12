@@ -1,6 +1,6 @@
 package telemetryParser;
 
-public class ibtVariable {
+public class IBTVariable {
 
     private String name;
     private String description;
@@ -8,10 +8,10 @@ public class ibtVariable {
     private String unit;
     private int offsetFrame;
     private int elementCount;
-    private int countRepTime;
+    private boolean countRepTime;
 
 
-    public ibtVariable(String name, String description, int type, String unit, int offsetFrame, int elementCount, int countRepTime) {
+    public IBTVariable(String name, String description, int type, String unit, int offsetFrame, int elementCount, boolean countRepTime) {
 
         this.name = name;
         this.description = description;
@@ -45,6 +45,10 @@ public class ibtVariable {
 
     public int getElementCount() {
         return elementCount;
+    }
+
+    public boolean getCountRepTime() {
+        return countRepTime;
     }
 
 }
