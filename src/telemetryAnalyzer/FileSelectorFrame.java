@@ -11,37 +11,47 @@ import java.awt.event.ActionListener;
 import java.io.File;
 import java.util.ArrayList;
 
-public class IBTFileSelector {
+public class FileSelectorFrame extends JFrame {
 
     private static int ibtInterfaceIndex = 0;
     private static ArrayList<IBTInterface> ibtInterfacesList = new ArrayList<IBTInterface>();
     
-    public static void IBTFileSelector() {
+    public FileSelectorFrame() {
+
+        try {
+            // Option A: Built-in modern theme (Nimbus)
+            UIManager.setLookAndFeel("javax.swing.plaf.nimbus.NimbusLookAndFeel");
+
+            // Option B: Match the user's Operating System (Windows, macOS, GTK+)
+            // UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
         //frame
 
         JFrame frame = new JFrame("Telemetry Analysis");
-        frame.setSize(900, 900);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         //example panel
 
-        JPanel panel = new JPanel();
-        panel.setBounds(0, 0, 200, 900);
-        panel.setBackground(Color.BLUE);
+        JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
+        mainPanel.setBorder(BorderFactory.createEmptyBorder());
 
-        //File Selector
+        JPanel fileChooserPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        fileChooserPanel.setBorder(BorderFactory.createLineBorder(Color.black));
+        fileChooserPanel.setSize(getPreferredSize());
+
+        JPanel fileChooserButtonPanel = new JPanel(new GridLayout(2, 2));
+        fileChooserButtonPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK));
 
         JLabel fileInsertText = new JLabel();
-        fileInsertText.setSize(100, 100);
         fileInsertText.setText("INSERT FILE");
 
         JLabel fileValidityText = new JLabel();
-        fileValidityText.setSize(100, 100);
         fileValidityText.setText("no chosen file");
 
         JFileChooser fileChooser = new JFileChooser();
-        fileChooser.setSize(200, 200);
         fileChooser.addActionListener(e -> {
             File result = fileChooser.getSelectedFile();
             if (fileSelector(result)) {
@@ -49,33 +59,38 @@ public class IBTFileSelector {
                 ++ibtInterfaceIndex;
                 fileValidityText.setText("valid");
                 fileChooser.setVisible(false);
+                fileInsertText.setVisible(false);
             } else {
                 fileValidityText.setText("invalid");
             }
         });
 
+        fileChooserPanel.add(fileInsertText);
+        fileChooserPanel.add(fileChooser);
+        fileChooserPanel.add(fileValidityText);
+
         JButton fileChooseButton = new JButton();
-        fileChooseButton.setSize(200, 200);
         fileChooseButton.setText("File Chooser");
         fileChooseButton.addActionListener(e -> {
             if (fileChooser.isVisible() == false) {
                 fileChooser.setVisible(true);
+                fileInsertText.setVisible(true);
             } else {
                 fileChooser.setVisible(false);
+                fileInsertText.setVisible(false);
             }
         });
+
+        fileChooserPanel.add(fileChooseButton);
 
         JLabel sessionFiles = new JLabel();
         sessionFiles.setSize(500,200);
         sessionFiles.setText(ibtContainer.getIbtFiles().toString());
 
-        panel.add(fileInsertText);
-        panel.add(fileChooser);
-        panel.add(fileChooseButton);
-        panel.add(fileValidityText);
-        panel.add(sessionFiles);
-        frame.add(panel);
+        mainPanel.add(fileChooserPanel);
 
+        frame.add(mainPanel, BorderLayout.EAST);
+        frame.pack();
         frame.setVisible(true);
 
     }

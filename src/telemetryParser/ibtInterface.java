@@ -222,4 +222,10 @@ public class IBTInterface {
         }
     }
 
+    public HashMap<String, IBTVariable> getIBTVariables() {
+
+        return ibtVariableHashMap;
+
+    }
+
 }
