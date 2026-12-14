@@ -85,7 +85,7 @@ public class IBTInterface {
 
     // lapTimes
 
-    ArrayList<LapInfo> lapTimesStrings = new ArrayList<>();
+    ArrayList<LapInfo> lapsArray = new ArrayList<>();
 
     // Constructor
 
@@ -274,13 +274,13 @@ public class IBTInterface {
 
         }
 
-        System.out.println(lapTimesStrings.toString());
+        System.out.println(lapsArray.toString());
 
     }
 
     private void addLapToLapString(int frame, boolean valid) {
 
-        lapTimesStrings.add(new LapInfo(getVariableValueAtFrame(frame, ibtVariableHashMap.get("Lap")),
+        lapsArray.add(new LapInfo(getVariableValueAtFrame(frame, ibtVariableHashMap.get("Lap")),
         getVariableValueAtFrame(0, ibtVariableHashMap.get("LapLastLapTime")), valid,
         getVariableValueAtFrame(0, ibtVariableHashMap.get("TrackTemp")),getVariableValueAtFrame(0, ibtVariableHashMap.get("AirTemp")),
         getVariableValueAtFrame(0, ibtVariableHashMap.get("RelativeHumidity")),getVariableValueAtFrame(0, ibtVariableHashMap.get("FuelLevel")),
@@ -289,8 +289,8 @@ public class IBTInterface {
 
     }
 
-    public ArrayList<LapInfo> getLapTimesStrings() {
-        return lapTimesStrings;
+    public ArrayList<LapInfo> getLaps() {
+        return lapsArray;
     }
 
 }

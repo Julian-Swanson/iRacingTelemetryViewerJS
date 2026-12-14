@@ -32,7 +32,7 @@ public class FileSelectorFrame extends JFrame {
         //frame
 
         JFrame frame = new JFrame("Telemetry Analysis");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setDefaultCloseOperation(this.DISPOSE_ON_CLOSE);
 
         JPanel fileChooserPanel = new JPanel(new GridLayout(1, 2));
         fileChooserPanel.setBorder(BorderFactory.createLineBorder(Color.black));
@@ -48,10 +48,8 @@ public class FileSelectorFrame extends JFrame {
         fileValidityText.setText("no chosen file");
         fileValidityText.setHorizontalAlignment(SwingConstants.CENTER);
 
-        JButton closeButton = new JButton("Close");
-        closeButton.addActionListener(e -> {
-            frame.dispose();
-        });
+        JLabel filesChosen = new JLabel("Files Chosen:");
+        filesChosen.setHorizontalAlignment(SwingConstants.CENTER);
 
         JFileChooser fileChooser = new JFileChooser();
         fileChooser.addActionListener(e -> {
@@ -59,16 +57,17 @@ public class FileSelectorFrame extends JFrame {
             if (fileSelector(result)) {
                 ibtInterfacesList.add(new telemetryParser.IBTInterface(result));
                 fileValidityText.setText("valid");
+                filesChosen.setText("<html><body style='width: 100%'> Files Chosen: " + MainSource.ibtContainer.getIBTFiles().toString());
             } else {
                 fileValidityText.setText("invalid");
             }
         });
+                                                                                                                                                                                     
 
         fileChooserButtonPanel.add(fileInsertText);
         fileChooserPanel.add(fileChooser);
         fileChooserButtonPanel.add(fileValidityText);
-        fileChooserButtonPanel.add(closeButton);
-
+        fileChooserButtonPanel.add(filesChosen);
         fileChooserPanel.add(fileChooserButtonPanel);
 
         frame.add(fileChooserPanel);
@@ -79,7 +78,7 @@ public class FileSelectorFrame extends JFrame {
 
     public static boolean fileSelector(File file) {
 
-        if (file.toString().endsWith(".ibt") && MainSource.ibtContainer.getIBTFiles().containsKey(file) != true) {
+        if (file.toString().endsWith(".ibt") && MainSource.ibtContainer.getIBTFiles().contains(file) != true) {
             MainSource.ibtContainer.addIBTFile(file);
             return true;
         } else {

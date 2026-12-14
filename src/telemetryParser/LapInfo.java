@@ -43,5 +43,13 @@ public class LapInfo {
         return lapTime;
     }
 
+    public Object getNum() {
+        return lapNum;
+    }
+
+	public Object getValid() {
+        return lapValidity;
+    }
+
 
 }

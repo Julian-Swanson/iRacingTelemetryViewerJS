@@ -1,38 +1,39 @@
 package telemetryParser;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 
 public class IBTContainer {
 
-    HashMap<File, File> ibtFiles;
+    ArrayList<File> ibtFiles;
     HashMap<File, IBTInterface> ibtInterfaces;
 
     private static int index = 0;
 
     public IBTContainer() {
         
-        ibtFiles = new HashMap<>();
+        ibtFiles = new ArrayList<>();
         ibtInterfaces = new HashMap<>();
 
     }    
 
-    public HashMap<File, File> getIBTFiles() {
+    public ArrayList<File> getIBTFiles() {
 
         return ibtFiles;
         
     }
 
-    public File getIBTFile(File file) {
+    public File getIBTFile(int index) {
 
-        return ibtFiles.get(file);
+        return ibtFiles.get(index);
 
     }
 
     public void addIBTFile(File file) {
 
-        ibtFiles.put(file, file);
+        ibtFiles.add(file);
         ibtInterfaces.put(file, new IBTInterface(file));
         ++index;
 

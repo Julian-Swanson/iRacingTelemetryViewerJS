@@ -30,8 +30,7 @@ public class ButtonPanel extends JPanel {
     }
 
     private void selectLapsButtonPressed() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'selectLapsButtonPressed'");
+        new LapsFrame();
     }
 
     private void selectVariablesButtonPressed() {
