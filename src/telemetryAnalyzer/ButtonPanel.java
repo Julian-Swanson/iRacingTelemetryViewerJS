@@ -25,7 +25,6 @@ public class ButtonPanel extends JPanel {
 
         this.add(selectIBTFiles);
         this.add(selectLaps);
-        this.add(selectVariables);
 
     }
 

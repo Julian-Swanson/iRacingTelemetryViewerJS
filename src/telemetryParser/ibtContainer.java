@@ -51,4 +51,16 @@ public class IBTContainer {
 
     }
 
+    public ArrayList<IBTVariable> getIbtVariablesArrayList(File file) {
+
+        return ibtInterfaces.get(file).getIbtVariablesArrayList();
+
+    }
+    
+    public HashMap<String, IBTVariable> getIbtVariablesHashMap(File file) {
+
+        return ibtInterfaces.get(file).getIBTVariablesHashMap();
+
+    }
+
 }

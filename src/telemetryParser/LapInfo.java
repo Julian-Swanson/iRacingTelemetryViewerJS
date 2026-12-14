@@ -13,6 +13,8 @@ public class LapInfo {
     private Object windDir;
     private Object precipitation;
     private Object trackWetness;
+    private Object lapStartFrame;
+    private Object lapEndFrame;
 
     public LapInfo(Object lapNum,
             Object lapTime,
@@ -24,7 +26,8 @@ public class LapInfo {
             Object windVelocity,
             Object windDir,
             Object precipitation,
-            Object trackWetness) {
+            Object trackWetness,
+            Object lapStartFrame) {
 
             this.lapNum = lapNum;
             this.lapTime = lapTime;
@@ -37,6 +40,7 @@ public class LapInfo {
             this.windDir = windDir;
             this.precipitation = precipitation;
             this.trackWetness = trackWetness;
+            this.lapStartFrame = lapStartFrame;
     }
 
     public Object getLapTime() {
@@ -51,5 +55,16 @@ public class LapInfo {
         return lapValidity;
     }
 
+    public void setLapEndFrame(Object lapEndFrame) {
+        this.lapEndFrame = lapEndFrame;
+    }
+
+    public Object getLapStartFrame() {
+        return lapStartFrame;
+    }
+
+    public Object getLapEndFrame() {
+        return lapEndFrame;
+    }
 
 }

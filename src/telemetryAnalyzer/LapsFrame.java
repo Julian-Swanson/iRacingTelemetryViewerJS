@@ -34,8 +34,14 @@ public class LapsFrame extends JFrame {
                         for (int j = 0; j < MainSource.ibtContainer.getIBTInterface(file).getLaps().size(); j++) {
                             LapInfo currentLapSelected = MainSource.ibtContainer.getIBTInterface(file).getLaps().get(j);
                             mainPanel.add(
-                                    new JButton(String.format("Lap: %s Time: %s Valid: %s", currentLapSelected.getNum(),
-                                            currentLapSelected.getLapTime(), currentLapSelected.getValid())));
+                                    new JButton(String.format("Lap: %s Time: %s Valid: %s Lap Start Frame: %s Lap End Frame: %s", currentLapSelected.getNum(),
+                                            currentLapSelected.getLapTime(), currentLapSelected.getValid(), currentLapSelected.getLapStartFrame(), currentLapSelected.getLapEndFrame())) {
+                                                {
+                                                    addActionListener(e -> {
+                                                        new VariablesFrame(file);
+                                                    });
+                                                }
+                                            });
                         }
                     });
                 }

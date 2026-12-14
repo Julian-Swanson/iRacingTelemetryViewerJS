@@ -4,12 +4,16 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 
 import java.awt.*;
+
+import javax.swing.JFrame;
 import javax.swing.JPanel;
 
-public class AnalysisGraphPanel extends JPanel {
+public class AnalysisGraphFrame extends JFrame {
 
-    public AnalysisGraphPanel() {
-        this.setPreferredSize(new Dimension(500, 500));
+    public AnalysisGraphFrame() {
+
+        this.setSize(500, 500);
+
     }
 
     public void paint(Graphics g) {

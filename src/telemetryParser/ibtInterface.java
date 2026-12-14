@@ -81,11 +81,13 @@ public class IBTInterface {
 
     // Variable HashTable
 
-    HashMap<String, IBTVariable> ibtVariableHashMap = new HashMap<>();
+    private HashMap<String, IBTVariable> ibtVariableHashMap = new HashMap<>();
+    private ArrayList<IBTVariable> ibtVariableArrayList = new ArrayList<>();
 
     // lapTimes
 
     ArrayList<LapInfo> lapsArray = new ArrayList<>();
+
 
     // Constructor
 
@@ -123,7 +125,6 @@ public class IBTInterface {
         frameSize = buffer.getInt(frameSizeInt);
         dataStart = buffer.getInt(dataStartInt);
         numFrames = buffer.getInt(numFramesInt);
-
 
         createAllIBTVariables();
         createLapTimesStrings();
@@ -237,13 +238,18 @@ public class IBTInterface {
             ibtVariableHashMap.put(nameString, new IBTVariable(nameString, descriptionString, type, unit, offsetFrame,
                     elementCount, countRepTime));
 
+            ibtVariableArrayList.add(new IBTVariable(nameString, descriptionString, type, unit, offsetFrame,
+                elementCount, countRepTime));
+
         }
     }
 
-    public HashMap<String, IBTVariable> getIBTVariables() {
-
+    public HashMap<String, IBTVariable> getIBTVariablesHashMap() {
         return ibtVariableHashMap;
+    }
 
+    public ArrayList<IBTVariable> getIbtVariablesArrayList() {
+        return ibtVariableArrayList;
     }
 
     public void createLapTimesStrings() {
@@ -255,15 +261,23 @@ public class IBTInterface {
         boolean valid = true;
 
         for (int i = 0; i < numFrames; i++) {
-            
-            if (incidentCount < (int) getVariableValueAtFrame(i, ibtVariableHashMap.get("PlayerIncidents"))){
+
+            if (incidentCount < (int) getVariableValueAtFrame(i, ibtVariableHashMap.get("PlayerIncidents"))) {
                 ++incidentCount;
                 valid = false;
             }
-            
+
+            if (i + 1 < numFrames) {
+                if (count < (int) getVariableValueAtFrame(i + 1, ibtVariableHashMap.get("Lap"))) {
+                    lapsArray.get(count).setLapEndFrame(i);
+                }
+            } else {
+                lapsArray.get(count).setLapEndFrame(numFrames);
+            }
+
             if (count == (int) getVariableValueAtFrame(i, ibtVariableHashMap.get("Lap"))) {
                 ++i;
-            } else if (count < (int) getVariableValueAtFrame(i, ibtVariableHashMap.get("Lap"))){
+            } else if (count < (int) getVariableValueAtFrame(i, ibtVariableHashMap.get("Lap"))) {
                 addLapToLapString(i, valid);
                 valid = true;
                 ++count;
@@ -281,11 +295,15 @@ public class IBTInterface {
     private void addLapToLapString(int frame, boolean valid) {
 
         lapsArray.add(new LapInfo(getVariableValueAtFrame(frame, ibtVariableHashMap.get("Lap")),
-        getVariableValueAtFrame(0, ibtVariableHashMap.get("LapLastLapTime")), valid,
-        getVariableValueAtFrame(0, ibtVariableHashMap.get("TrackTemp")),getVariableValueAtFrame(0, ibtVariableHashMap.get("AirTemp")),
-        getVariableValueAtFrame(0, ibtVariableHashMap.get("RelativeHumidity")),getVariableValueAtFrame(0, ibtVariableHashMap.get("FuelLevel")),
-        getVariableValueAtFrame(0, ibtVariableHashMap.get("WindVel")),getVariableValueAtFrame(0, ibtVariableHashMap.get("WindDir")),
-        getVariableValueAtFrame(0, ibtVariableHashMap.get("Precipitation")),getVariableValueAtFrame(0, ibtVariableHashMap.get("TrackWetness")))); 
+                getVariableValueAtFrame(frame, ibtVariableHashMap.get("LapLastLapTime")), valid,
+                getVariableValueAtFrame(frame, ibtVariableHashMap.get("TrackTemp")),
+                getVariableValueAtFrame(frame, ibtVariableHashMap.get("AirTemp")),
+                getVariableValueAtFrame(frame, ibtVariableHashMap.get("RelativeHumidity")),
+                getVariableValueAtFrame(frame, ibtVariableHashMap.get("FuelLevel")),
+                getVariableValueAtFrame(frame, ibtVariableHashMap.get("WindVel")),
+                getVariableValueAtFrame(frame, ibtVariableHashMap.get("WindDir")),
+                getVariableValueAtFrame(frame, ibtVariableHashMap.get("Precipitation")),
+                getVariableValueAtFrame(frame, ibtVariableHashMap.get("TrackWetness")), frame));
 
     }
 
