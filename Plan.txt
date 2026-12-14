@@ -1,0 +1,57 @@
+What is in place:
+
+IBT Interface, can get all values from all frames in an organized fashion
+File selector
+
+-------------------------------------------------------------------------
+
+Next Steps
+
+-------------------------------------------------------------------------
+
+GUI
+
+-------------------------------------------------------------------------
+
+Third Step
+- Menu to select IBT Files
+    - IBT interface displays different available laps
+
+
+Fourth Step
+- Graph Panels
+
+Fifth
+- Need a way to select variables from different laps
+
+Seventh Step
+- Marks where you are under/over limit, what tires, and how far off (anything above +-2% average should be marked?)
+
+Eigth Step
+- Note sections
+
+-------------------------------------------------------------------------
+Algorithms/internal
+-------------------------------------------------------------------------
+
+First step
+    - Need a way to store IBT interfaces for easy access.
+
+    - IBT Interfaces are stored in ibtContainer
+
+
+Second Step
+    - Need a way to split frame sections in to laps
+        - Laps will have information about fuel at start, and a marker indicating which lap time is best
+            - Variables should be shown from just that lap
+            - Should be able to add variables to view
+                - Variables should have default graph views
+
+Sixth Step
+    - Grip limit usage
+        - Algorithm to figure out what the limit is.
+            - Force feedback
+            - Yaw
+            - Acceleration
+                - should not apply to variables too far from a given range of grip (Big track, speed, or tire changes)
+

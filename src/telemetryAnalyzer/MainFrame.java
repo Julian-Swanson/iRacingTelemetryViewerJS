@@ -5,25 +5,25 @@ import java.awt.Graphics2D;
 
 import java.awt.*;
 import javax.swing.JFrame;
+import javax.swing.JPanel;
 
-public class AnalysisGUIFrame extends JFrame {
+public class MainFrame extends JFrame {
 
-    AnalysisGraphPanel panel;
+    public MainFrame() {
 
-    public AnalysisGUIFrame(){
+        this.setTitle("Main Frame");
 
-        panel = new AnalysisGraphPanel();
+        JPanel mainPanel = new JPanel();
+        mainPanel.setSize(500, 500);
+        mainPanel.add(new ButtonPanel());
 
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setSize(500,500);
 
-        this.add(panel);
-        this.pack();
+        this.add(mainPanel);
 
         this.setLocationRelativeTo(null);
         this.setVisible(true);
-
-        FileSelectorFrame fileSelector = new FileSelectorFrame();
 
     }
 

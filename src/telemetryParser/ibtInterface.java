@@ -22,7 +22,6 @@ public class IBTInterface {
 
     // InterfaceID
 
-    private int interfaceID;
     private File file;
 
     // File Header Offsets
@@ -85,9 +84,8 @@ public class IBTInterface {
 
     //Constructor
 
-    public IBTInterface(File inputFile, int iD) {
+    public IBTInterface(File inputFile) {
 
-        interfaceID = iD;
         file = inputFile;
 
         InputStream fileInputStream = null;
@@ -125,8 +123,8 @@ public class IBTInterface {
 
     }
 
-    public int getIndex() {
-        return interfaceID;
+    public File getFile() {
+        return file;
     }
 
     public String getSessionInfo() {
@@ -146,6 +144,18 @@ public class IBTInterface {
             boolean bool = buffer.get(varHeaderOffSet + relativeOffSetVar) != 0;
 
             return bool;
+
+        } else if (infoTypeByteSize == sessionInfoLength) {
+
+            byte[] stringBytes = new byte[infoTypeByteSize];
+
+            for (int i = 0; i < infoTypeByteSize; i++) {
+                stringBytes[i] = buffer.get(relativeOffSetVar + i);
+            }
+
+            String string = new String(stringBytes).trim();
+
+            return string;
 
         } else {
 

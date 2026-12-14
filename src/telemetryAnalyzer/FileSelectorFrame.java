@@ -3,8 +3,9 @@ package telemetryAnalyzer;
 import javax.swing.*;
 import javax.swing.text.JTextComponent;
 
-import telemetryParser.ibtContainer;
+import telemetryParser.IBTContainer;
 import telemetryParser.IBTInterface;
+import Main.MainSource;
 
 import java.awt.*;
 import java.awt.event.ActionListener;
@@ -13,9 +14,9 @@ import java.util.ArrayList;
 
 public class FileSelectorFrame extends JFrame {
 
-    private static int ibtInterfaceIndex = 0;
     private static ArrayList<IBTInterface> ibtInterfacesList = new ArrayList<IBTInterface>();
-    
+    IBTContainer ibtContainer;
+
     public FileSelectorFrame() {
 
         try {
@@ -33,63 +34,44 @@ public class FileSelectorFrame extends JFrame {
         JFrame frame = new JFrame("Telemetry Analysis");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        //example panel
-
-        JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
-        mainPanel.setBorder(BorderFactory.createEmptyBorder());
-
-        JPanel fileChooserPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        JPanel fileChooserPanel = new JPanel(new GridLayout(1, 2));
         fileChooserPanel.setBorder(BorderFactory.createLineBorder(Color.black));
-        fileChooserPanel.setSize(getPreferredSize());
 
-        JPanel fileChooserButtonPanel = new JPanel(new GridLayout(2, 2));
+        JPanel fileChooserButtonPanel = new JPanel(new GridLayout(4, 1));
         fileChooserButtonPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK));
 
         JLabel fileInsertText = new JLabel();
         fileInsertText.setText("INSERT FILE");
+        fileInsertText.setHorizontalAlignment(SwingConstants.CENTER);
 
         JLabel fileValidityText = new JLabel();
         fileValidityText.setText("no chosen file");
+        fileValidityText.setHorizontalAlignment(SwingConstants.CENTER);
+
+        JButton closeButton = new JButton("Close");
+        closeButton.addActionListener(e -> {
+            frame.dispose();
+        });
 
         JFileChooser fileChooser = new JFileChooser();
         fileChooser.addActionListener(e -> {
             File result = fileChooser.getSelectedFile();
             if (fileSelector(result)) {
-                ibtInterfacesList.add(new telemetryParser.IBTInterface(result, ibtInterfaceIndex));
-                ++ibtInterfaceIndex;
+                ibtInterfacesList.add(new telemetryParser.IBTInterface(result));
                 fileValidityText.setText("valid");
-                fileChooser.setVisible(false);
-                fileInsertText.setVisible(false);
             } else {
                 fileValidityText.setText("invalid");
             }
         });
 
-        fileChooserPanel.add(fileInsertText);
+        fileChooserButtonPanel.add(fileInsertText);
         fileChooserPanel.add(fileChooser);
-        fileChooserPanel.add(fileValidityText);
+        fileChooserButtonPanel.add(fileValidityText);
+        fileChooserButtonPanel.add(closeButton);
 
-        JButton fileChooseButton = new JButton();
-        fileChooseButton.setText("File Chooser");
-        fileChooseButton.addActionListener(e -> {
-            if (fileChooser.isVisible() == false) {
-                fileChooser.setVisible(true);
-                fileInsertText.setVisible(true);
-            } else {
-                fileChooser.setVisible(false);
-                fileInsertText.setVisible(false);
-            }
-        });
+        fileChooserPanel.add(fileChooserButtonPanel);
 
-        fileChooserPanel.add(fileChooseButton);
-
-        JLabel sessionFiles = new JLabel();
-        sessionFiles.setSize(500,200);
-        sessionFiles.setText(ibtContainer.getIbtFiles().toString());
-
-        mainPanel.add(fileChooserPanel);
-
-        frame.add(mainPanel, BorderLayout.EAST);
+        frame.add(fileChooserPanel);
         frame.pack();
         frame.setVisible(true);
 
@@ -97,7 +79,8 @@ public class FileSelectorFrame extends JFrame {
 
     public static boolean fileSelector(File file) {
 
-        if (file.toString().endsWith(".ibt")) {
+        if (file.toString().endsWith(".ibt") && MainSource.ibtContainer.getIBTFiles().containsKey(file) != true) {
+            MainSource.ibtContainer.addIBTFile(file);
             return true;
         } else {
             return false;
