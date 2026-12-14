@@ -9,6 +9,7 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 /*
@@ -78,11 +79,15 @@ public class IBTInterface {
 
     private ByteBuffer buffer;
 
-    //Variable HashTable
+    // Variable HashTable
 
     HashMap<String, IBTVariable> ibtVariableHashMap = new HashMap<>();
 
-    //Constructor
+    // lapTimes
+
+    ArrayList<LapInfo> lapTimesStrings = new ArrayList<>();
+
+    // Constructor
 
     public IBTInterface(File inputFile) {
 
@@ -119,7 +124,9 @@ public class IBTInterface {
         dataStart = buffer.getInt(dataStartInt);
         numFrames = buffer.getInt(numFramesInt);
 
+
         createAllIBTVariables();
+        createLapTimesStrings();
 
     }
 
@@ -227,7 +234,8 @@ public class IBTInterface {
             boolean countRepTime = (boolean) getVariableInfo(i, countRepresentsTimeRelativeOffset,
                     countRepresentsTimeByteSize);
 
-            ibtVariableHashMap.put(nameString, new IBTVariable(nameString, descriptionString, type, unit, offsetFrame, elementCount, countRepTime));
+            ibtVariableHashMap.put(nameString, new IBTVariable(nameString, descriptionString, type, unit, offsetFrame,
+                    elementCount, countRepTime));
 
         }
     }
@@ -236,6 +244,53 @@ public class IBTInterface {
 
         return ibtVariableHashMap;
 
+    }
+
+    public void createLapTimesStrings() {
+
+        addLapToLapString(0, true);
+
+        int count = 0;
+        int incidentCount = 0;
+        boolean valid = true;
+
+        for (int i = 0; i < numFrames; i++) {
+            
+            if (incidentCount < (int) getVariableValueAtFrame(i, ibtVariableHashMap.get("PlayerIncidents"))){
+                ++incidentCount;
+                valid = false;
+            }
+            
+            if (count == (int) getVariableValueAtFrame(i, ibtVariableHashMap.get("Lap"))) {
+                ++i;
+            } else if (count < (int) getVariableValueAtFrame(i, ibtVariableHashMap.get("Lap"))){
+                addLapToLapString(i, valid);
+                valid = true;
+                ++count;
+                ++i;
+            } else {
+                break;
+            }
+
+        }
+
+        System.out.println(lapTimesStrings.toString());
+
+    }
+
+    private void addLapToLapString(int frame, boolean valid) {
+
+        lapTimesStrings.add(new LapInfo(getVariableValueAtFrame(frame, ibtVariableHashMap.get("Lap")),
+        getVariableValueAtFrame(0, ibtVariableHashMap.get("LapLastLapTime")), valid,
+        getVariableValueAtFrame(0, ibtVariableHashMap.get("TrackTemp")),getVariableValueAtFrame(0, ibtVariableHashMap.get("AirTemp")),
+        getVariableValueAtFrame(0, ibtVariableHashMap.get("RelativeHumidity")),getVariableValueAtFrame(0, ibtVariableHashMap.get("FuelLevel")),
+        getVariableValueAtFrame(0, ibtVariableHashMap.get("WindVel")),getVariableValueAtFrame(0, ibtVariableHashMap.get("WindDir")),
+        getVariableValueAtFrame(0, ibtVariableHashMap.get("Precipitation")),getVariableValueAtFrame(0, ibtVariableHashMap.get("TrackWetness")))); 
+
+    }
+
+    public ArrayList<LapInfo> getLapTimesStrings() {
+        return lapTimesStrings;
     }
 
 }
