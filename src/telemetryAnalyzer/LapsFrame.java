@@ -38,7 +38,7 @@ public class LapsFrame extends JFrame {
                                             currentLapSelected.getLapTime(), currentLapSelected.getValid(), currentLapSelected.getLapStartFrame(), currentLapSelected.getLapEndFrame())) {
                                                 {
                                                     addActionListener(e -> {
-                                                        new VariablesFrame(file);
+                                                        new VariablesFrame(file, currentLapSelected);
                                                     });
                                                 }
                                             });

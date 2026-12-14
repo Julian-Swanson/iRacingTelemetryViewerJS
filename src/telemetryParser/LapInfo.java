@@ -67,4 +67,8 @@ public class LapInfo {
         return lapEndFrame;
     }
 
+    public int getTotalFrames() {
+        return (int) lapEndFrame - (int) lapStartFrame;
+    }
+
 }
