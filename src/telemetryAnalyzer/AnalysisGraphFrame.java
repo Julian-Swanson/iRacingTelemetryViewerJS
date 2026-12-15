@@ -1,44 +1,21 @@
 package telemetryAnalyzer;
 
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-
-import java.awt.*;
-
 import javax.swing.JFrame;
-import javax.swing.JPanel;
-
-import telemetryParser.IBTInterface;
-import telemetryParser.IBTVariable;
-import telemetryParser.LapInfo;
 
 public class AnalysisGraphFrame extends JFrame {
 
-    private LapInfo lap;
-    private IBTVariable ibtVariable;
-    private IBTInterface ibtInterface;
+    AnalysisGraphPanel panel;
 
-    public AnalysisGraphFrame(LapInfo lap, IBTVariable ibtVariable, IBTInterface ibtInterface) {
+    AnalysisGraphFrame() {
 
-        this.setSize(500, 500);
+        panel = new AnalysisGraphPanel();
 
-        JPanel mainPanel = new JPanel();
-
-        this.lap = lap;
-        this.ibtVariable = ibtVariable;
-        this.ibtInterface = ibtInterface;
+        this.setSize(500,500);
+        this.add(panel);
         
-        paint(getGraphics());
+        this.setVisible(true);
 
     }
 
-    public void paint(Graphics g) {
-
-        Graphics2D g2D = (Graphics2D) g;
-
-        
-
-
-    }
 
 }
