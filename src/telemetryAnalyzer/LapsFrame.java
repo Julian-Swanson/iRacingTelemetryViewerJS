@@ -14,12 +14,13 @@ public class LapsFrame extends JFrame {
 
     LapsFrame() {
 
-        this.setSize(200, 700);
+        this.setSize(700, 700);
         this.setTitle("Laps");
         this.setDefaultCloseOperation(this.DISPOSE_ON_CLOSE);
 
         JPanel mainPanel = new JPanel();
-        mainPanel.setSize(500, 500);
+        mainPanel.setSize(700, 700);
+        mainPanel.setLayout(new GridLayout(0, 1));
 
         for (int i = 0; i < MainSource.ibtContainer.getIBTFiles().size(); i++) {
             int fileNumber = i;
@@ -27,7 +28,8 @@ public class LapsFrame extends JFrame {
             mainPanel.add(new JButton(String.format("%s", MainSource.ibtContainer.getIBTFile(i).getPath())) {
                 {
                     addActionListener(e -> {
-                        
+
+                        mainPanel.updateUI();
                         System.out.println(e);
 
                         file = MainSource.ibtContainer.getIBTFile(fileNumber);
@@ -48,7 +50,10 @@ public class LapsFrame extends JFrame {
             });
         }
 
-        this.add(mainPanel);
+        JScrollPane scrollPane = new JScrollPane(mainPanel, JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        scrollPane.getVerticalScrollBar().setUnitIncrement(20);
+        
+        this.add(scrollPane);
 
         this.setLocationRelativeTo(null);
         this.setVisible(true);
