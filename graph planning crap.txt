@@ -1,0 +1,32 @@
+need x axis
+need y axis
+
+x axis will be different units according to what variable units it has
+
+ibtvariable.getunits or whatever it is
+
+unit will help determine what kind of graph needs to be made
+- histogram
+- linegraph
+
+or
+- implement later
+custom graph you can choose line graph or histogram
+
+Once we have selected our graph, we have different methods of drawing the graph
+
+line for line graphs
+
+rectangle for histogram
+
+When we are selecting multiple laps however, we need to be able to overlay the lines,
+
+- Maybe first create graph, then add variables that are available?
+- Selected laps will then communicate to draw on the graphs?
+
+when laps are unselected, it should get rid of the lines
+
+This means that the laps should be checkboxes not buttons?
+Variables should be seperate from laps - and should be checkboxes
+
+database of frames of the lap with the variables that are selected, graphs will draw all data from database for the selected variables
