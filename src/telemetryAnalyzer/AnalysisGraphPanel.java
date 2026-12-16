@@ -1,7 +1,5 @@
 package telemetryAnalyzer;
 
-import java.awt.Graphics;
-import java.awt.Graphics2D;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.Timer;
@@ -17,6 +15,8 @@ import telemetryParser.LapInfo;
 
 public class AnalysisGraphPanel extends JPanel implements ActionListener {
 
+    private Graphics2D g2D;
+
     private LapInfo lap;
     private IBTVariable ibtVariable;
     private IBTInterface ibtInterface;
@@ -26,22 +26,21 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
     private JPanel xAxisPanel;
     private JPanel yAxisPanel;
 
-    public AnalysisGraphPanel() {//LapInfo lap, IBTVariable ibtVariable, IBTInterface ibtInterface) {
+    public AnalysisGraphPanel() {// LapInfo lap, IBTVariable ibtVariable, IBTInterface ibtInterface) {
 
         this.setSize(500, 500);
 
         timer = new Timer(50, null);
 
         yAxisPanel = new JPanel();
-        yAxisPanel.setBackground(Color.BLUE);
         yAxisPanel.setBounds(0, 0, 100, this.getHeight());
 
         xAxisPanel = new JPanel();
-        xAxisPanel.setBackground(Color.BLACK);
-        xAxisPanel.setBounds(100, this.getHeight()-100, this.getWidth()-100, 100);
+        xAxisPanel.setBounds(100, this.getHeight() - 100, this.getWidth() - 100, 100);
 
         mainPanel = new JPanel();
-        mainPanel.setBounds(100, 0, this.getWidth()-100, this.getHeight()-100);
+        mainPanel.setBounds(100, 0, this.getWidth() - 100, this.getHeight() - 100);
+        mainPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK));
 
         this.lap = lap;
         this.ibtVariable = ibtVariable;
@@ -54,52 +53,107 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
         this.add(mainPanel);
 
         this.setVisible(true);
-        
-        //paint(getGraphics());
+
+        // paint(getGraphics());
 
     }
 
     public void paint(Graphics g) {
 
         super.paint(g);
-        
-        Graphics2D g2D = (Graphics2D) g;
 
-        xAxisPanel.setBounds(100, this.getHeight()-100, this.getWidth()-100, 100);
-        mainPanel.setBounds(100, 0, this.getWidth()-100, this.getHeight()-100);
+        g2D = (Graphics2D) g;
+
+        xAxisPanel.setBounds(100, this.getHeight() - 100, this.getWidth() - 100, 100);
+        mainPanel.setBounds(100, 0, this.getWidth() - 100, this.getHeight() - 100);
         yAxisPanel.setBounds(0, 0, 100, this.getHeight());
 
-        configureXAxisPanel(g2D); 
-        configureYAxisPanel(g2D); 
-        configureMainPanel(g2D);
+        configureXAxisPanel();
+        configureYAxisPanel();
 
     }
 
-    private void configureMainPanel(Graphics2D g2d) {
-    
+    private void configureYAxisPanel() {
 
+        // Magnitude used should be the bigger of the bunch
 
-    }
+        // Pretty easy, just get magnitude of variable and divide it amonst how many
+        // splits there are
 
-    private void configureYAxisPanel(Graphics2D g2d) {
-    
         int height = mainPanel.getHeight();
         int width = 100;
+        int splitsAmount = 10;
+        int splitOffset = height / splitsAmount;
 
-        int splitOffset = height/10;
-
-        for (int i = 0; i < 10; i++) {
-            g2d.drawLine(100, splitOffset*i, 0, splitOffset*i);
+        for (int i = 0; i < splitOffset; i++) {
+            g2D.drawLine(width, height - splitOffset * i, 0, height - splitOffset * i);
         }
 
+    }
+
+    private int getYcoordinateCaluclation(double value) {
+
+        return 0;
 
     }
 
-    private void configureXAxisPanel(Graphics2D g2d) {
+    private int getXcoordinateCaluclation(double value) {
 
+        return 0;
+
+    }
+
+    private void configureXAxisPanel() {
+
+        int width = mainPanel.getWidth();
+        int spacing = 100;
+        int splitOffset = width / 10;
+        int splitsAmount = 10;
+        int heightOffset = mainPanel.getHeight();
+        int height = 100;
+
+        for (int i = 0; i < splitsAmount; i++) {
+            g2D.drawLine(spacing + splitOffset * i, heightOffset, spacing + splitOffset * i, heightOffset + height);
+        }
+        /*
+         * 
+         * x axis should be constant amongst the variables, however, this gets
+         * complicated with which
+         * 
+         * Similar idea, thought it gets more complicated with overlapping variables.
+         * For bar graphs
+         * there are two approaches, offset, or, overlap with color change and changing
+         * opacity
+         * 
+         * Histograms are similar
+         * 
+         * Line graphs can just overlap straight
+         * 
+         * All graphs however should be somewhat transparent, and should be different
+         * colors
+         * 
+         * something which should be highlighted is differences, for histograms for
+         * example, put a number to the differences
+         * with line graphs, the area should be calulated between and displayed
+         * 
+         * Graphs should be able to be zoomed in on changin the text size, or maybe
+         * buttons in the areas which allow
+         * for a text to show what is the difference.
+         * 
+         */
+
+    }
+
+    public void xAxisInput() {
 
 
     }
+
+    public void yAxisInput() {
+
+
+    }
+
 
     @Override
     public void actionPerformed(ActionEvent e) {

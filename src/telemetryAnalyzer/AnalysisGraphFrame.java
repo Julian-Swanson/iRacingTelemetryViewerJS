@@ -6,7 +6,7 @@ public class AnalysisGraphFrame extends JFrame {
 
     AnalysisGraphPanel panel;
 
-    AnalysisGraphFrame() {
+    public AnalysisGraphFrame() {
 
         panel = new AnalysisGraphPanel();
 
@@ -17,5 +17,11 @@ public class AnalysisGraphFrame extends JFrame {
 
     }
 
+    private void configureMainPanel() {
+
+        
+
+
+    }
 
 }

@@ -10,7 +10,7 @@ public class MainSource {
         
         new MainFrame();
         ibtContainer = new IBTContainer();
-        //new AnalysisGraphFrame();
+        new AnalysisGraphFrame();
 
     }
 
