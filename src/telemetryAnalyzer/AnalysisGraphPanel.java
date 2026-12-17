@@ -11,7 +11,7 @@ import javax.swing.JPanel;
 
 import telemetryParser.IBTInterface;
 import telemetryParser.IBTVariable;
-import telemetryParser.LapInfo;
+import telemetryParser.Lap;
 
 public class AnalysisGraphPanel extends JPanel implements ActionListener {
 
@@ -24,7 +24,7 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
     protected int xPadding;
     protected int yPadding;
 
-    private LapInfo lap;
+    private Lap lap;
     private IBTVariable ibtVariable;
     private IBTInterface ibtInterface;
 

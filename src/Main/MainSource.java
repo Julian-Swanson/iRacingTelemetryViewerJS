@@ -11,7 +11,9 @@ public class MainSource {
         new MainFrame();
         ibtContainer = new IBTContainer();
         lapsContainer = new LapsContainer();
-        new AnalysisGraphFrame();
+        new VariablesFrame();
+
+        //new AnalysisGraphFrame();
 
     }
 

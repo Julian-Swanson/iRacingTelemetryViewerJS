@@ -25,6 +25,7 @@ public class ButtonPanel extends JPanel {
 
         this.add(selectIBTFiles);
         this.add(selectLaps);
+        this.add(selectVariables);
 
     }
 
@@ -33,8 +34,7 @@ public class ButtonPanel extends JPanel {
     }
 
     private void selectVariablesButtonPressed() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'selectVariablesButtonPressed'");
+        new VariablesFrame();
     }
 
 }

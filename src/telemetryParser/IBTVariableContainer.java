@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class IBTVariableContainer {
 
-    private LapInfo lap;
+    private Lap lap;
 
     private ArrayList<Integer> xAxis = new ArrayList();
 
@@ -12,7 +12,7 @@ public class IBTVariableContainer {
     private int xEnd;
     private int totalFrames;
 
-    public IBTVariableContainer(LapInfo lap) {
+    public IBTVariableContainer(Lap lap) {
         this.lap = lap;
     }
 

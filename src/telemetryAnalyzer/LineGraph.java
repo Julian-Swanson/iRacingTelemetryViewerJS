@@ -2,6 +2,8 @@ package telemetryAnalyzer;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+
 import javax.swing.Timer;
 import java.awt.*;
 
@@ -11,21 +13,12 @@ import javax.swing.JPanel;
 
 import telemetryParser.IBTInterface;
 import telemetryParser.IBTVariable;
-import telemetryParser.LapInfo;
+import telemetryParser.Lap;
 
 
 public class LineGraph extends AnalysisGraphPanel {
 
-    private LapInfo lap;
-    private IBTVariable ibtVariable;
-    private IBTInterface ibtInterface;
-
-    LineGraph(LapInfo lap, IBTVariable ibtVariable, IBTInterface ibtInterface) {
-        
-        this.lap = lap;
-        this.ibtVariable = ibtVariable;
-        this.ibtInterface = ibtInterface;
-
+    LineGraph() {
     }
 
     @Override 

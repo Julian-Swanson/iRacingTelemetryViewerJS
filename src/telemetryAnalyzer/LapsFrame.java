@@ -3,7 +3,9 @@ package telemetryAnalyzer;
 import javax.swing.*;
 
 import Main.MainSource;
-import telemetryParser.LapInfo;
+import telemetryParser.Lap;
+import telemetryParser.Lap;
+import telemetryParser.LapsContainer;
 
 import java.awt.*;
 import java.io.File;
@@ -34,25 +36,34 @@ public class LapsFrame extends JFrame {
 
                         file = MainSource.ibtContainer.getIBTFile(fileNumber);
                         for (int j = 0; j < MainSource.ibtContainer.getIBTInterface(file).getLaps().size(); j++) {
-                            LapInfo currentLapSelected = MainSource.ibtContainer.getIBTInterface(file).getLaps().get(j);
+                            Lap currentLapSelected = MainSource.ibtContainer.getIBTInterface(file).getLaps().get(j);
                             mainPanel.add(
-                                    new JCheckBox(String.format("Lap: %s Time: %s Valid: %s Lap Start Frame: %s Lap End Frame: %s", currentLapSelected.getNum(),
-                                            currentLapSelected.getLapTime(), currentLapSelected.getValid(), currentLapSelected.getLapStartFrame(), currentLapSelected.getLapEndFrame())) {
-                                                {
-                                                    addActionListener(e -> {
-                                                        new VariablesFrame(file, currentLapSelected);
-                                                    });
+                                    new JCheckBox(String.format(
+                                            "Lap: %s Time: %s Valid: %s Lap Start Frame: %s Lap End Frame: %s",
+                                            currentLapSelected.getNum(),
+                                            currentLapSelected.getLapTime(), currentLapSelected.getValid(),
+                                            currentLapSelected.getLapStartFrame(),
+                                            currentLapSelected.getLapEndFrame())) {
+                                        {
+                                            addActionListener(e -> {;
+                                                if (isSelected()) {
+                                                    MainSource.lapsContainer.addLap(currentLapSelected);
+                                                } else {
+                                                    MainSource.lapsContainer.removeLap(currentLapSelected);
                                                 }
                                             });
+                                        }
+                                    });
                         }
                     });
                 }
             });
         }
 
-        JScrollPane scrollPane = new JScrollPane(mainPanel, JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        JScrollPane scrollPane = new JScrollPane(mainPanel, JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
+                JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         scrollPane.getVerticalScrollBar().setUnitIncrement(20);
-        
+
         this.add(scrollPane);
 
         this.setLocationRelativeTo(null);

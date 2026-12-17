@@ -1,6 +1,6 @@
 package telemetryParser;
 
-public class LapInfo {
+public class Lap {
 
     private Object lapNum;
     private Object lapTime;
@@ -15,8 +15,10 @@ public class LapInfo {
     private Object trackWetness;
     private int lapStartFrame;
     private int lapEndFrame;
+    private IBTInterface ibtInterface;
 
-    public LapInfo(Object lapNum,
+
+    public Lap(Object lapNum,
             Object lapTime,
             Object lapValidity,
             Object trackTemp,
@@ -27,7 +29,7 @@ public class LapInfo {
             Object windDir,
             Object precipitation,
             Object trackWetness,
-            Object lapStartFrame) {
+            Object lapStartFrame, IBTInterface ibtInterface) {
 
             this.lapNum = lapNum;
             this.lapTime = lapTime;
@@ -41,6 +43,7 @@ public class LapInfo {
             this.precipitation = precipitation;
             this.trackWetness = trackWetness;
             this.lapStartFrame = (int) lapStartFrame;
+            this.ibtInterface = ibtInterface;
     }
 
     public Object getLapTime() {
@@ -69,6 +72,10 @@ public class LapInfo {
 
     public int getTotalFrames() {
         return (int) lapEndFrame - (int) lapStartFrame;
+    }
+
+    public IBTInterface getIbtInterface() {
+        return ibtInterface;
     }
 
 }
