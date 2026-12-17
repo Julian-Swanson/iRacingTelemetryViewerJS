@@ -15,36 +15,41 @@ import telemetryParser.LapInfo;
 
 public class AnalysisGraphPanel extends JPanel implements ActionListener {
 
-    private Graphics2D g2D;
+    protected Graphics2D g2D;
+
+    private Timer timer;
+    protected JPanel mainPanel;
+    protected JPanel xAxisPanel;
+    protected JPanel yAxisPanel;
+    protected int xPadding;
+    protected int yPadding;
 
     private LapInfo lap;
     private IBTVariable ibtVariable;
     private IBTInterface ibtInterface;
 
-    private Timer timer;
-    private JPanel mainPanel;
-    private JPanel xAxisPanel;
-    private JPanel yAxisPanel;
-
-    public AnalysisGraphPanel() {// LapInfo lap, IBTVariable ibtVariable, IBTInterface ibtInterface) {
+    AnalysisGraphPanel(int padding) {//LapInfo lap, IBTVariable ibtVariable, IBTInterface ibtInterface) {
+        
+        this.lap = lap;
+        this.ibtVariable = ibtVariable;
+        this.ibtInterface = ibtInterface;
 
         this.setSize(500, 500);
 
         timer = new Timer(50, null);
+        
+        this.xPadding = padding;
+        this.yPadding = padding;
 
         yAxisPanel = new JPanel();
-        yAxisPanel.setBounds(0, 0, 100, this.getHeight());
+        yAxisPanel.setBounds(0, 0, padding, this.getHeight());
 
         xAxisPanel = new JPanel();
-        xAxisPanel.setBounds(100, this.getHeight() - 100, this.getWidth() - 100, 100);
+        xAxisPanel.setBounds(padding, this.getHeight() - padding, this.getWidth() - padding, padding);
 
         mainPanel = new JPanel();
-        mainPanel.setBounds(100, 0, this.getWidth() - 100, this.getHeight() - 100);
+        mainPanel.setBounds(padding, 0, this.getWidth() - padding, this.getHeight() - padding);
         mainPanel.setBorder(BorderFactory.createLineBorder(Color.BLACK));
-
-        this.lap = lap;
-        this.ibtVariable = ibtVariable;
-        this.ibtInterface = ibtInterface;
 
         this.setLayout(null);
 
@@ -54,8 +59,10 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
 
         this.setVisible(true);
 
-        // paint(getGraphics());
+    }
 
+    AnalysisGraphPanel() {
+        this(100);
     }
 
     public void paint(Graphics g) {
@@ -64,16 +71,16 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
 
         g2D = (Graphics2D) g;
 
-        xAxisPanel.setBounds(100, this.getHeight() - 100, this.getWidth() - 100, 100);
-        mainPanel.setBounds(100, 0, this.getWidth() - 100, this.getHeight() - 100);
-        yAxisPanel.setBounds(0, 0, 100, this.getHeight());
+        xAxisPanel.setBounds(xPadding, this.getHeight() - yPadding, this.getWidth() - xPadding, yPadding);
+        mainPanel.setBounds(xPadding, 0, this.getWidth() - xPadding, this.getHeight() - yPadding);
+        yAxisPanel.setBounds(0, 0, xPadding, this.getHeight());
 
         configureXAxisPanel();
         configureYAxisPanel();
 
     }
 
-    private void configureYAxisPanel() {
+    protected void configureYAxisPanel() {
 
         // Magnitude used should be the bigger of the bunch
 
@@ -81,7 +88,7 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
         // splits there are
 
         int height = mainPanel.getHeight();
-        int width = 100;
+        int width = this.getWidth() - mainPanel.getWidth();
         int splitsAmount = 10;
         int splitOffset = height / splitsAmount;
 
@@ -91,26 +98,14 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
 
     }
 
-    private int getYcoordinateCaluclation(double value) {
-
-        return 0;
-
-    }
-
-    private int getXcoordinateCaluclation(double value) {
-
-        return 0;
-
-    }
-
-    private void configureXAxisPanel() {
+    protected void configureXAxisPanel() {
 
         int width = mainPanel.getWidth();
-        int spacing = 100;
+        int spacing = this.getWidth() - width;
         int splitOffset = width / 10;
         int splitsAmount = 10;
         int heightOffset = mainPanel.getHeight();
-        int height = 100;
+        int height = this.getHeight() - heightOffset;
 
         for (int i = 0; i < splitsAmount; i++) {
             g2D.drawLine(spacing + splitOffset * i, heightOffset, spacing + splitOffset * i, heightOffset + height);
@@ -143,17 +138,6 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
          */
 
     }
-
-    public void xAxisInput() {
-
-
-    }
-
-    public void yAxisInput() {
-
-
-    }
-
 
     @Override
     public void actionPerformed(ActionEvent e) {
