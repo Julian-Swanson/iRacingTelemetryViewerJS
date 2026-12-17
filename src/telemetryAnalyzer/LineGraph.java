@@ -44,5 +44,9 @@ public class LineGraph extends AnalysisGraphPanel {
 
     }
 
+    private void configureMainPanel() {
+
+    }
+
 
 }

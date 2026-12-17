@@ -39,7 +39,7 @@ public class VariablesFrame extends JFrame {
                     String.format("%s", MainSource.ibtContainer.getIbtVariablesArrayList(file).get(i).getName())) {
                 {
                     addActionListener(e -> {
-                        //new AnalysisGraphFrame(lap, variable, ibtInterface);
+                        new AnalysisGraphFrame();
                     });
                 }
             });

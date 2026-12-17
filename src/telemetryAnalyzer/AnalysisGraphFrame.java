@@ -19,7 +19,7 @@ public class AnalysisGraphFrame extends JFrame {
 
     private void configureMainPanel() {
 
-        
+
 
 
     }
