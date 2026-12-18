@@ -47,7 +47,10 @@ public class LapsFrame extends JFrame {
                                             addActionListener(e -> {
 
                                                 if (isSelected()) {
-                                                    MainSource.lapsContainer.addLap(currentLapSelected);
+                                                    if (true != MainSource.lapsContainer.getLaps()
+                                                            .contains(currentLapSelected)) {
+                                                        MainSource.lapsContainer.addLap(currentLapSelected);
+                                                    }
                                                 } else {
                                                     MainSource.lapsContainer.removeLap(currentLapSelected);
                                                 }

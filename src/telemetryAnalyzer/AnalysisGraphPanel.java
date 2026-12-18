@@ -25,14 +25,12 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
     protected int yPadding;
 
     private Lap lap;
-    private IBTVariable ibtVariable;
+    private IBTVariable variable;
     private IBTInterface ibtInterface;
 
-    AnalysisGraphPanel(int padding) {//LapInfo lap, IBTVariable ibtVariable, IBTInterface ibtInterface) {
+    AnalysisGraphPanel(int padding, IBTVariable variable) {//LapInfo lap, IBTVariable ibtVariable, IBTInterface ibtInterface) {
         
-        this.lap = lap;
-        this.ibtVariable = ibtVariable;
-        this.ibtInterface = ibtInterface;
+        this.variable = variable;
 
         this.setSize(500, 500);
 
@@ -62,7 +60,7 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
     }
 
     AnalysisGraphPanel() {
-        this(100);
+        this(100, null);
     }
 
     public void paint(Graphics g) {
