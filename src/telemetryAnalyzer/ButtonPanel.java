@@ -1,9 +1,5 @@
 package telemetryAnalyzer;
 
-import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-
 import javax.swing.*;
 
 public class ButtonPanel extends JPanel {
@@ -14,7 +10,7 @@ public class ButtonPanel extends JPanel {
 
         JButton selectIBTFiles = new JButton("Select IBT Files");
         selectIBTFiles.addActionListener(e -> {
-            FileSelectorFrame fileSelectorFrame = new FileSelectorFrame();
+            new FileSelectorFrame();
         });
 
         JButton selectLaps = new JButton("Select Laps");

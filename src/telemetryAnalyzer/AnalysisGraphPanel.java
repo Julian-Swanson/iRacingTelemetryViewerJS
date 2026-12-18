@@ -6,35 +6,25 @@ import javax.swing.Timer;
 import java.awt.*;
 
 import javax.swing.BorderFactory;
-import javax.swing.JFrame;
 import javax.swing.JPanel;
 
-import telemetryParser.IBTInterface;
 import telemetryParser.IBTVariable;
-import telemetryParser.Lap;
 
 public class AnalysisGraphPanel extends JPanel implements ActionListener {
 
     protected Graphics2D g2D;
 
-    private Timer timer;
     protected JPanel mainPanel;
     protected JPanel xAxisPanel;
     protected JPanel yAxisPanel;
     protected int xPadding;
     protected int yPadding;
 
-    private Lap lap;
-    private IBTVariable variable;
-    private IBTInterface ibtInterface;
-
     AnalysisGraphPanel(int padding, IBTVariable variable) {//LapInfo lap, IBTVariable ibtVariable, IBTInterface ibtInterface) {
         
-        this.variable = variable;
-
         this.setSize(500, 500);
 
-        timer = new Timer(50, null);
+        new Timer(50, null);
         
         this.xPadding = padding;
         this.yPadding = padding;

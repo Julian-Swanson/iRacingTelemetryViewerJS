@@ -1,14 +1,11 @@
 package telemetryAnalyzer;
 
 import javax.swing.*;
-import javax.swing.text.JTextComponent;
-
 import telemetryParser.IBTContainer;
 import telemetryParser.IBTInterface;
 import Main.MainSource;
 
 import java.awt.*;
-import java.awt.event.ActionListener;
 import java.io.File;
 import java.util.ArrayList;
 
@@ -32,7 +29,7 @@ public class FileSelectorFrame extends JFrame {
         //frame
 
         JFrame frame = new JFrame("Telemetry Analysis");
-        frame.setDefaultCloseOperation(this.DISPOSE_ON_CLOSE);
+        frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
         JPanel fileChooserPanel = new JPanel(new GridLayout(1, 2));
         fileChooserPanel.setBorder(BorderFactory.createLineBorder(Color.black));

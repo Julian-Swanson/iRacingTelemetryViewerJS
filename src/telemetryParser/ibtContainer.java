@@ -10,8 +10,6 @@ public class IBTContainer {
     ArrayList<File> ibtFiles;
     HashMap<File, IBTInterface> ibtInterfaces;
 
-    private static int index = 0;
-
     public IBTContainer() {
         
         ibtFiles = new ArrayList<>();
@@ -35,7 +33,6 @@ public class IBTContainer {
 
         ibtFiles.add(file);
         ibtInterfaces.put(file, new IBTInterface(file));
-        ++index;
 
     }
 

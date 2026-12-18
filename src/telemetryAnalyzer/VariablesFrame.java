@@ -4,13 +4,8 @@ package telemetryAnalyzer;
 import javax.swing.*;
 
 import Main.MainSource;
-import telemetryParser.IBTInterface;
 import telemetryParser.IBTVariable;
-import telemetryParser.Lap;
-import telemetryParser.LapsContainer;
-
 import java.awt.*;
-import java.io.File;
 import java.util.ArrayList;
 
 public class VariablesFrame extends JFrame {
@@ -19,7 +14,7 @@ public class VariablesFrame extends JFrame {
 
         this.setSize(500, 500);
         this.setTitle("Variables");
-        this.setDefaultCloseOperation(this.DISPOSE_ON_CLOSE);
+        this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         
         JPanel mainPanel = new JPanel();
         mainPanel.setSize(500, 500);

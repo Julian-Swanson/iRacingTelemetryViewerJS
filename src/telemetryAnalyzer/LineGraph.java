@@ -1,27 +1,17 @@
 package telemetryAnalyzer;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.ArrayList;
-
-import javax.swing.Timer;
 
 import Main.MainSource;
 
 import java.awt.*;
 
-import javax.swing.BorderFactory;
-import javax.swing.JFrame;
-import javax.swing.JPanel;
-
-import telemetryParser.IBTInterface;
 import telemetryParser.IBTVariable;
 import telemetryParser.Lap;
 
 public class LineGraph extends AnalysisGraphPanel {
 
     private IBTVariable variable;
-    private ArrayList<Lap> laps = new ArrayList<>();
 
     LineGraph(IBTVariable variable) {
         this.variable = variable;
@@ -73,7 +63,7 @@ public class LineGraph extends AnalysisGraphPanel {
         g2D.translate(mainPanel.getX(), mainPanel.getY());
 
         for (Lap lap : laps) {
-            for (int i = lap.getLapStartFrame(); i < lap.getLapEndFrame()-1; i++) {
+            for (int i = lap.getLapStartFrame(); i < lap.getLapEndFrame() - 1; i++) {
 
                 rawYCoordOne = ((Float) lap.getIbtInterface().getVariableValueAtFrame(i, variable));
                 rawYCoordTwo = ((Float) lap.getIbtInterface().getVariableValueAtFrame(i + 1, variable));
@@ -116,8 +106,10 @@ public class LineGraph extends AnalysisGraphPanel {
 
             double framePointOne = ((double) rawXCoordOne / (double) sizeXcoord) * mainWidth;
             double framePointTwo = ((double) (rawXCoordTwo) / (double) sizeXcoord) * mainWidth;
-            double valuePointOne = mainHeight - ((double) (rawYCoordOne - minYcoord) / (double) sizeYcoord) * mainHeight;
-            double valuePointTwo = mainHeight - ((double) (rawYCoordTwo - minYcoord) / (double) sizeYcoord) * mainHeight;
+            double valuePointOne = mainHeight
+                    - ((double) (rawYCoordOne - minYcoord) / (double) sizeYcoord) * mainHeight;
+            double valuePointTwo = mainHeight
+                    - ((double) (rawYCoordTwo - minYcoord) / (double) sizeYcoord) * mainHeight;
 
             g2D.drawLine((int) framePointOne, (int) valuePointOne, (int) framePointTwo, (int) valuePointTwo);
 

@@ -4,9 +4,6 @@ import javax.swing.*;
 
 import Main.MainSource;
 import telemetryParser.Lap;
-import telemetryParser.Lap;
-import telemetryParser.LapsContainer;
-
 import java.awt.*;
 import java.io.File;
 
@@ -18,7 +15,7 @@ public class LapsFrame extends JFrame {
 
         this.setSize(700, 700);
         this.setTitle("Laps");
-        this.setDefaultCloseOperation(this.DISPOSE_ON_CLOSE);
+        this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
         JPanel mainPanel = new JPanel();
         mainPanel.setSize(700, 700);

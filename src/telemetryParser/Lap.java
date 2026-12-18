@@ -5,13 +5,21 @@ public class Lap {
     private Object lapNum;
     private Object lapTime;
     private Object lapValidity;
+    @SuppressWarnings("unused")
     private Object trackTemp;
+    @SuppressWarnings("unused")
     private Object airTemp;
+    @SuppressWarnings("unused")
     private Object humidity;
+    @SuppressWarnings("unused")
     private Object fuel;
+    @SuppressWarnings("unused")
     private Object windVelocity;
+    @SuppressWarnings("unused")
     private Object windDir;
+    @SuppressWarnings("unused")
     private Object precipitation;
+    @SuppressWarnings("unused")
     private Object trackWetness;
     private int lapStartFrame;
     private int lapEndFrame;

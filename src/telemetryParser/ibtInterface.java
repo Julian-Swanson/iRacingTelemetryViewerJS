@@ -7,8 +7,6 @@ import java.io.FileNotFoundException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -67,7 +65,9 @@ public class IBTInterface {
 
     // Necessary Variables
 
+    @SuppressWarnings("unused")
     private int version;
+    @SuppressWarnings("unused")
     private int tickRate;
     private int numVariables;
     private int varHeaderOffSet;
