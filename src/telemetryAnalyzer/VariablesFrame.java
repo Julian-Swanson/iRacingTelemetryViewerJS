@@ -17,22 +17,17 @@ public class VariablesFrame extends JFrame {
 
     public VariablesFrame() {
 
-        System.out.println("construct");
-
-        this.setSize(200, 700);
+        this.setSize(500, 500);
         this.setTitle("Variables");
         this.setDefaultCloseOperation(this.DISPOSE_ON_CLOSE);
         
-        System.out.println("construct2");
-
         JPanel mainPanel = new JPanel();
         mainPanel.setSize(500, 500);
+        mainPanel.setLayout(new GridLayout(0, 1));
 
         if (MainSource.lapsContainer.getCommonVariables() != null) {
-
             int variableListSize = MainSource.lapsContainer.getVariablesSize();
             ArrayList<IBTVariable> variableList = MainSource.lapsContainer.getCommonVariables();
-
             for (int i = 0; i < variableListSize; i++) {
 
                 int variableIndex = i;
@@ -49,10 +44,11 @@ public class VariablesFrame extends JFrame {
             }
         }
 
-        this.add(mainPanel);
-        
-        System.out.println("construct3");
+        JScrollPane scrollPane = new JScrollPane(mainPanel, JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
+                JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        scrollPane.getVerticalScrollBar().setUnitIncrement(20);
 
+        this.add(scrollPane);
         this.setLocationRelativeTo(null);
         this.setVisible(true);
 

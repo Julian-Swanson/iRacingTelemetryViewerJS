@@ -12,11 +12,11 @@ public class AnalysisGraphFrame extends JFrame {
     public AnalysisGraphFrame(IBTVariable variable) {
 
         panel = new AnalysisGraphPanel(50);//new LineGraph();
-        LineGraph lineGraphPanel = new LineGraph();
+        LineGraph lineGraphPanel = new LineGraph(variable);
 
 
         this.setSize(500,500);
-        this.add(panel);
+        this.add(lineGraphPanel);
         
         this.setVisible(true);
 

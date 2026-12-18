@@ -32,7 +32,6 @@ public class LapsFrame extends JFrame {
                     addActionListener(e -> {
 
                         mainPanel.updateUI();
-                        System.out.println(e);
 
                         file = MainSource.ibtContainer.getIBTFile(fileNumber);
                         for (int j = 0; j < MainSource.ibtContainer.getIBTInterface(file).getLaps().size(); j++) {
@@ -45,7 +44,8 @@ public class LapsFrame extends JFrame {
                                             currentLapSelected.getLapStartFrame(),
                                             currentLapSelected.getLapEndFrame())) {
                                         {
-                                            addActionListener(e -> {;
+                                            addActionListener(e -> {
+
                                                 if (isSelected()) {
                                                     MainSource.lapsContainer.addLap(currentLapSelected);
                                                 } else {
@@ -65,7 +65,6 @@ public class LapsFrame extends JFrame {
         scrollPane.getVerticalScrollBar().setUnitIncrement(20);
 
         this.add(scrollPane);
-
         this.setLocationRelativeTo(null);
         this.setVisible(true);
 

@@ -10,6 +10,7 @@ public class LapsContainer {
 
     public LapsContainer() {
         lapsArray = new ArrayList<>();
+        commonVariables = new ArrayList<>();
     }
 
     public void addLap(Lap lap) {
@@ -37,6 +38,8 @@ public class LapsContainer {
 
     private void findCommonVariables() {
 
+
+
         for (Lap lapPrimary : lapsArray) {
             for (Lap lapSecondary : lapsArray) {
                 if (lapPrimary.getIbtInterface() != lapSecondary.getIbtInterface()) {
@@ -52,6 +55,8 @@ public class LapsContainer {
                             }
                         }
                     }
+                } else {
+                    commonVariables = lapPrimary.getIbtInterface().getIbtVariablesArrayList();
                 }
             }
 
