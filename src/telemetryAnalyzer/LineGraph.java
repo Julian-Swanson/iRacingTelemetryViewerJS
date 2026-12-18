@@ -97,8 +97,8 @@ public class LineGraph extends AnalysisGraphPanel {
         sizeYcoord = maxYcoord - minYcoord;
         sizeXcoord = maxXcoord - minXcoord;
 
-        //addLabelsXAxis(sizeYcoord);
-        //addLabelsYAxis(sizeXcoord);
+        addLabelsXAxis();
+        addLabelsYAxis();
 
         g2D.translate(mainPanel.getX(), mainPanel.getY());
 
@@ -123,16 +123,35 @@ public class LineGraph extends AnalysisGraphPanel {
 
     }
 
-    private void addLabelsXAxis(double sizeYcoord) {
+    private void addLabelsXAxis() {
 
-        //for () {
-        g2D.drawString(String.format("%s"), 0, 0);
-        //}
+        double splitLabelsNum = sizeXcoord/splitsAmountX;
+
+        for (int i = 0; i < splitsAmountX; i++) {
+            g2D.drawString(String.format("%.2f %s", splitLabelsNum*i, "m"), (int) Math.round(xPadding + splitOffsetX * i), mainPanelHeight + yPadding/2 );
+        }
+
     }
 
-    private void addLabelsYAxis(double sizeXcoord) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addLabelsYAxis'");
+    private void addLabelsYAxis() {
+
+        xPadding = 70;
+
+        double splitsLabelsNum = sizeYcoord/splitsAmountY;
+
+        double multiplier = 1;
+
+        String variableUnit = variable.getUnit();
+
+        if (variable.getName().equals("Speed")) {
+            multiplier = 3.6;
+            variableUnit = "km/h";
+        }
+
+        for (int i = 0; i <= splitsAmountY; i++) {
+            g2D.drawString(String.format("%.2f %s", multiplier*splitsLabelsNum*(splitsAmountY-i), variableUnit), 0, (int) Math.round(splitOffsetY*i));
+        }
+
     }
 
 }

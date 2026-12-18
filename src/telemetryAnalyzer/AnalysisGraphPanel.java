@@ -24,6 +24,10 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
     protected int xPadding;
     protected int yPadding;
 
+    protected int mainPanelWidth;
+
+    protected int mainPanelHeight;
+
 
     AnalysisGraphPanel(int padding, IBTVariable variable) {//LapInfo lap, IBTVariable ibtVariable, IBTInterface ibtInterface) {
         
@@ -33,7 +37,7 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
         
         this.xPadding = padding;
         this.yPadding = padding;
-
+    
         yAxisPanel = new JPanel();
         yAxisPanel.setBounds(0, 0, padding, this.getHeight());
 
@@ -68,6 +72,9 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
         mainPanel.setBounds(xPadding, 0, this.getWidth() - xPadding, this.getHeight() - yPadding);
         yAxisPanel.setBounds(0, 0, xPadding, this.getHeight());
 
+        mainPanelWidth = mainPanel.getWidth();
+        mainPanelHeight = mainPanel.getHeight();
+
         configureXAxisPanel();
         configureYAxisPanel();
 
@@ -79,29 +86,23 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
 
         // Pretty easy, just get magnitude of variable and divide it amonst how many
         // splits there are
-
-        int height = mainPanel.getHeight();
-        int width = this.getWidth() - mainPanel.getWidth();
+;
         splitsAmountY = 10;
-        splitOffsetY = height / splitsAmountY;
+        splitOffsetY = mainPanelHeight / splitsAmountY;
 
         for (int i = 0; i < splitsAmountY; i++) {
-            g2D.drawLine(width, (int) (height - splitOffsetY * i), 0, (int) (height - splitOffsetY * i));
+            g2D.drawLine(xPadding, (int) Math.round(mainPanelHeight - splitOffsetY * i), 0, (int) Math.round((mainPanelHeight - splitOffsetY * i)));
         }
 
     }
 
     protected void configureXAxisPanel() {
 
-        int width = mainPanel.getWidth();
-        int spacing = this.getWidth() - width;
-        splitOffsetX = width / 10;
         splitsAmountX = 10;
-        int heightOffset = mainPanel.getHeight();
-        int height = this.getHeight() - heightOffset;
+        splitOffsetX = mainPanelWidth / 10;
 
         for (int i = 0; i < splitsAmountX; i++) {
-            g2D.drawLine((int) (spacing + splitOffsetX * i), heightOffset, (int) (spacing + splitOffsetX * i), heightOffset + height);
+            g2D.drawLine((int) (xPadding + splitOffsetX * i), mainPanelHeight, (int) (xPadding + splitOffsetX * i), mainPanelHeight + yPadding);
         }
         /*
          * 
