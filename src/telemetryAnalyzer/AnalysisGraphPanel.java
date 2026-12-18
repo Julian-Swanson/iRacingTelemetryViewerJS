@@ -17,8 +17,13 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
     protected JPanel mainPanel;
     protected JPanel xAxisPanel;
     protected JPanel yAxisPanel;
+    protected int splitsAmountY;
+    protected int splitsAmountX;
+    protected double splitOffsetY;
+    protected double splitOffsetX;
     protected int xPadding;
     protected int yPadding;
+
 
     AnalysisGraphPanel(int padding, IBTVariable variable) {//LapInfo lap, IBTVariable ibtVariable, IBTInterface ibtInterface) {
         
@@ -77,11 +82,11 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
 
         int height = mainPanel.getHeight();
         int width = this.getWidth() - mainPanel.getWidth();
-        int splitsAmount = 10;
-        int splitOffset = height / splitsAmount;
+        splitsAmountY = 10;
+        splitOffsetY = height / splitsAmountY;
 
-        for (int i = 0; i < splitOffset; i++) {
-            g2D.drawLine(width, height - splitOffset * i, 0, height - splitOffset * i);
+        for (int i = 0; i < splitsAmountY; i++) {
+            g2D.drawLine(width, (int) (height - splitOffsetY * i), 0, (int) (height - splitOffsetY * i));
         }
 
     }
@@ -90,13 +95,13 @@ public class AnalysisGraphPanel extends JPanel implements ActionListener {
 
         int width = mainPanel.getWidth();
         int spacing = this.getWidth() - width;
-        int splitOffset = width / 10;
-        int splitsAmount = 10;
+        splitOffsetX = width / 10;
+        splitsAmountX = 10;
         int heightOffset = mainPanel.getHeight();
         int height = this.getHeight() - heightOffset;
 
-        for (int i = 0; i < splitsAmount; i++) {
-            g2D.drawLine(spacing + splitOffset * i, heightOffset, spacing + splitOffset * i, heightOffset + height);
+        for (int i = 0; i < splitsAmountX; i++) {
+            g2D.drawLine((int) (spacing + splitOffsetX * i), heightOffset, (int) (spacing + splitOffsetX * i), heightOffset + height);
         }
         /*
          * 

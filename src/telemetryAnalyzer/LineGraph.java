@@ -12,6 +12,8 @@ import telemetryParser.Lap;
 public class LineGraph extends AnalysisGraphPanel {
 
     private IBTVariable variable;
+    private double sizeYcoord;
+    private double sizeXcoord;
 
     LineGraph(IBTVariable variable) {
         this.variable = variable;
@@ -60,8 +62,6 @@ public class LineGraph extends AnalysisGraphPanel {
         ArrayList<Double> rawYCoordOneList = new ArrayList<>();
         ArrayList<Double> rawYCoordTwoList = new ArrayList<>();
 
-        g2D.translate(mainPanel.getX(), mainPanel.getY());
-
         for (Lap lap : laps) {
             for (int i = lap.getLapStartFrame(); i < lap.getLapEndFrame() - 1; i++) {
 
@@ -94,8 +94,13 @@ public class LineGraph extends AnalysisGraphPanel {
 
         }
 
-        double sizeYcoord = maxYcoord - minYcoord;
-        double sizeXcoord = maxXcoord - minXcoord;
+        sizeYcoord = maxYcoord - minYcoord;
+        sizeXcoord = maxXcoord - minXcoord;
+
+        //addLabelsXAxis(sizeYcoord);
+        //addLabelsYAxis(sizeXcoord);
+
+        g2D.translate(mainPanel.getX(), mainPanel.getY());
 
         for (int j = 0; j < rawXCoordOneList.size(); j++) {
 
@@ -106,6 +111,7 @@ public class LineGraph extends AnalysisGraphPanel {
 
             double framePointOne = ((double) rawXCoordOne / (double) sizeXcoord) * mainWidth;
             double framePointTwo = ((double) (rawXCoordTwo) / (double) sizeXcoord) * mainWidth;
+            
             double valuePointOne = mainHeight
                     - ((double) (rawYCoordOne - minYcoord) / (double) sizeYcoord) * mainHeight;
             double valuePointTwo = mainHeight
@@ -115,6 +121,18 @@ public class LineGraph extends AnalysisGraphPanel {
 
         }
 
+    }
+
+    private void addLabelsXAxis(double sizeYcoord) {
+
+        //for () {
+        g2D.drawString(String.format("%s"), 0, 0);
+        //}
+    }
+
+    private void addLabelsYAxis(double sizeXcoord) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'addLabelsYAxis'");
     }
 
 }
