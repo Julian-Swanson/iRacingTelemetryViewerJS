@@ -88,7 +88,6 @@ public class IBTInterface {
 
     ArrayList<Lap> lapsArray = new ArrayList<>();
 
-
     // Constructor
 
     public IBTInterface(File inputFile) {
@@ -239,7 +238,7 @@ public class IBTInterface {
                     elementCount, countRepTime));
 
             ibtVariableArrayList.add(new IBTVariable(nameString, descriptionString, type, unit, offsetFrame,
-                elementCount, countRepTime));
+                    elementCount, countRepTime));
 
         }
     }
@@ -256,34 +255,33 @@ public class IBTInterface {
 
         addLapToLapString(0, true);
 
-        int count = 0;
-        int incidentCount = 0;
+        IBTVariable lapVar = ibtVariableHashMap.get("Lap");
+        IBTVariable offTrackVar = ibtVariableHashMap.get("PlayerIncidents");
+        int count = (int) getVariableValueAtFrame(1, lapVar);
+        int incidentCount = (int) (getVariableValueAtFrame(1, offTrackVar));
+        int arrayCount = 0;
         boolean valid = true;
 
-        for (int i = 0; i < numFrames; i++) {
+        for (int i = 0; i <= numFrames; i++) {
 
-            if (incidentCount < (int) getVariableValueAtFrame(i, ibtVariableHashMap.get("PlayerIncidents"))) {
+            if (i + 1 == numFrames) {
+                lapsArray.get(arrayCount).setLapEndFrame(i);
+                break;
+            }
+
+            int currentLap = (int) getVariableValueAtFrame(i, lapVar);
+
+            if (incidentCount < (int) getVariableValueAtFrame(i, offTrackVar)) {
                 ++incidentCount;
                 valid = false;
             }
 
-            if (i + 1 < numFrames) {
-                if (count < (int) getVariableValueAtFrame(i + 1, ibtVariableHashMap.get("Lap"))) {
-                    lapsArray.get(count).setLapEndFrame(i);
-                }
-            } else {
-                lapsArray.get(count).setLapEndFrame(numFrames);
-            }
-
-            if (count == (int) getVariableValueAtFrame(i, ibtVariableHashMap.get("Lap"))) {
-                ++i;
-            } else if (count < (int) getVariableValueAtFrame(i, ibtVariableHashMap.get("Lap"))) {
-                addLapToLapString(i, valid);
+            if (count < currentLap) {
+                count = currentLap;
+                addLapToLapString(i-1, valid);
+                lapsArray.get(arrayCount).setLapEndFrame(i-1);
                 valid = true;
-                ++count;
-                ++i;
-            } else {
-                break;
+                ++arrayCount;
             }
 
         }
@@ -295,7 +293,7 @@ public class IBTInterface {
     private void addLapToLapString(int frame, boolean valid) {
 
         lapsArray.add(new Lap(getVariableValueAtFrame(frame, ibtVariableHashMap.get("Lap")),
-                getVariableValueAtFrame(frame, ibtVariableHashMap.get("LapLastLapTime")), valid,
+                getVariableValueAtFrame(frame, ibtVariableHashMap.get("LapCurrentLapTime")), valid,
                 getVariableValueAtFrame(frame, ibtVariableHashMap.get("TrackTemp")),
                 getVariableValueAtFrame(frame, ibtVariableHashMap.get("AirTemp")),
                 getVariableValueAtFrame(frame, ibtVariableHashMap.get("RelativeHumidity")),

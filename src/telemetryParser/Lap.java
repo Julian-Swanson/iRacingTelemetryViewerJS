@@ -1,5 +1,8 @@
 package telemetryParser;
 
+import java.awt.Color;
+import java.util.HashMap;
+
 public class Lap {
 
     private Object lapNum;
@@ -24,7 +27,8 @@ public class Lap {
     private int lapStartFrame;
     private int lapEndFrame;
     private IBTInterface ibtInterface;
-
+    private HashMap<String, XYArrayList> xyVariableHashMap;
+    private Color lapColor = Color.BLACK;
 
     public Lap(Object lapNum,
             Object lapTime,
@@ -52,6 +56,9 @@ public class Lap {
             this.trackWetness = trackWetness;
             this.lapStartFrame = (int) lapStartFrame;
             this.ibtInterface = ibtInterface;
+
+            xyVariableHashMap = new HashMap<>();
+
     }
 
     public Object getLapTime() {
@@ -84,6 +91,30 @@ public class Lap {
 
     public IBTInterface getIbtInterface() {
         return ibtInterface;
+    }
+
+    public void addLapXY(IBTVariable variableX, IBTVariable variableY, XYArrayList xyArrayList) {
+       
+        String name = (variableX.getName() + variableY.getName());
+
+        xyVariableHashMap.put(name, xyArrayList);
+        
+    }
+
+    public HashMap<String, XYArrayList> getXyVariableHashMap() {
+        return xyVariableHashMap;
+    }
+
+    public Color getColor() {
+
+        return lapColor;
+
+    }
+
+    public void setColor(Color lapColor) {
+
+        this.lapColor = lapColor;
+
     }
 
 }

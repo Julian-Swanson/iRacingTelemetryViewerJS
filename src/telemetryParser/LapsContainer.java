@@ -1,6 +1,8 @@
 package telemetryParser;
 
+import java.awt.Color;
 import java.util.ArrayList;
+import java.util.Random;
 
 public class LapsContainer {
 
@@ -13,6 +15,14 @@ public class LapsContainer {
     }
 
     public void addLap(Lap lap) {
+        
+        Random rand = new Random();
+
+        int r = (int) rand.nextInt(256);
+        int g = (int) rand.nextInt(256);
+        int b = (int) rand.nextInt(256);
+
+        lap.setColor(new Color(r, g, b));
         lapsArray.add(lap);
         findCommonVariables();
     }

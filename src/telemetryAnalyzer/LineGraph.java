@@ -14,6 +14,10 @@ public class LineGraph extends AnalysisGraphPanel {
     private IBTVariable variable;
     private double sizeYcoord;
     private double sizeXcoord;
+    private double maxYcoord;
+    private double minYcoord;
+    private double maxXcoord;
+    private double minXcoord;
 
     LineGraph(IBTVariable variable) {
         this.variable = variable;
@@ -40,14 +44,10 @@ public class LineGraph extends AnalysisGraphPanel {
 
     private void configureMainPanel() {
 
+        g2D.setColor(Color.BLACK);
+
         ArrayList<Lap> laps = MainSource.lapsContainer.getLaps();
         IBTVariable lapDistVar = laps.get(0).getIbtInterface().getIBTVariablesHashMap().get("LapDist");
-
-        double maxYcoord = 0;
-        double minYcoord = 0;
-
-        double maxXcoord = 0;
-        double minXcoord = 0;
 
         double rawYCoordOne;
         double rawYCoordTwo;
@@ -57,17 +57,25 @@ public class LineGraph extends AnalysisGraphPanel {
         int mainWidth = mainPanel.getWidth();
         int mainHeight = mainPanel.getHeight();
 
-        ArrayList<Double> rawXCoordOneList = new ArrayList<>();
-        ArrayList<Double> rawXCoordTwoList = new ArrayList<>();
-        ArrayList<Double> rawYCoordOneList = new ArrayList<>();
-        ArrayList<Double> rawYCoordTwoList = new ArrayList<>();
+        addLabelsXAxis();
+        addLabelsYAxis();
+
+        g2D.translate(mainPanel.getX(), mainPanel.getY());
 
         for (Lap lap : laps) {
+            
+            ArrayList<Object> rawXCoordOneList = new ArrayList<>();
+            ArrayList<Object> rawXCoordTwoList = new ArrayList<>();
+            ArrayList<Object> rawYCoordOneList = new ArrayList<>();
+            ArrayList<Object> rawYCoordTwoList = new ArrayList<>();
+
+            g2D.setColor(lap.getColor());
+
             for (int i = lap.getLapStartFrame(); i < lap.getLapEndFrame() - 1; i++) {
 
                 rawYCoordOne = ((Float) lap.getIbtInterface().getVariableValueAtFrame(i, variable));
-                rawYCoordTwo = ((Float) lap.getIbtInterface().getVariableValueAtFrame(i + 1, variable));
                 rawXCoordOne = ((Float) lap.getIbtInterface().getVariableValueAtFrame(i, lapDistVar));
+                rawYCoordTwo = ((Float) lap.getIbtInterface().getVariableValueAtFrame(i + 1, variable));
                 rawXCoordTwo = ((Float) lap.getIbtInterface().getVariableValueAtFrame(i + 1, lapDistVar));
 
                 if (rawYCoordTwo > maxYcoord) {
@@ -86,49 +94,88 @@ public class LineGraph extends AnalysisGraphPanel {
                     minXcoord = rawXCoordTwo;
                 }
 
+                sizeYcoord = maxYcoord - minYcoord;
+                sizeXcoord = maxXcoord - minXcoord;
+
                 rawXCoordOneList.add(rawXCoordOne);
                 rawXCoordTwoList.add(rawXCoordTwo);
                 rawYCoordOneList.add(rawYCoordOne);
                 rawYCoordTwoList.add(rawYCoordTwo);
+
+                double framePointOne = ((double) rawXCoordOne / (double) sizeXcoord) * mainWidth;
+                double framePointTwo = ((double) rawXCoordTwo / (double) sizeXcoord) * mainWidth;
+
+                double valuePointOne = mainHeight
+                        - ((double) (rawYCoordOne - minYcoord) / (double) sizeYcoord) * mainHeight;
+                double valuePointTwo = mainHeight
+                        - ((double) (rawYCoordTwo - minYcoord) / (double) sizeYcoord) * mainHeight;
+
+                g2D.drawLine((int) framePointOne, (int) valuePointOne, (int) framePointTwo, (int) valuePointTwo);
+
+                // lap.addLapXY(variable, lapDistVar, new XYArrayList(rawXCoordOneList,
+                // rawXCoordTwoList, rawYCoordOneList,
+                // rawYCoordTwoList, lapDistVar, variable));
+
             }
-
+            /*
+             * g2D.translate(mainPanel.getX(), mainPanel.getY());
+             * 
+             * for (int i = lap.getLapStartFrame(); i < lap.getLapEndFrame() - 1; i++) {
+             * 
+             * rawXCoordOne = (Double) rawXCoordOneList.get(i);
+             * rawXCoordTwo = (Double) rawXCoordTwoList.get(i);
+             * rawYCoordOne = (Double) rawYCoordOneList.get(i);
+             * rawYCoordTwo = (Double) rawYCoordTwoList.get(i);
+             * 
+             * double framePointOne = ((double) rawXCoordOne / (double) sizeXcoord) *
+             * mainWidth;
+             * double framePointTwo = ((double) (rawXCoordTwo) / (double) sizeXcoord) *
+             * mainWidth;
+             * 
+             * double valuePointOne = mainHeight
+             * - ((double) (rawYCoordOne - minYcoord) / (double) sizeYcoord) * mainHeight;
+             * double valuePointTwo = mainHeight
+             * - ((double) (rawYCoordTwo - minYcoord) / (double) sizeYcoord) * mainHeight;
+             * 
+             * g2D.drawLine((int) framePointOne, (int) valuePointOne, (int) framePointTwo,
+             * (int) valuePointTwo);
+             * 
+             * }
+             */
         }
 
-        sizeYcoord = maxYcoord - minYcoord;
-        sizeXcoord = maxXcoord - minXcoord;
-
-        addLabelsXAxis();
-        addLabelsYAxis();
-
-        g2D.translate(mainPanel.getX(), mainPanel.getY());
-
-        for (int j = 0; j < rawXCoordOneList.size(); j++) {
-
-            rawXCoordOne = rawXCoordOneList.get(j);
-            rawXCoordTwo = rawXCoordTwoList.get(j);
-            rawYCoordOne = rawYCoordOneList.get(j);
-            rawYCoordTwo = rawYCoordTwoList.get(j);
-
-            double framePointOne = ((double) rawXCoordOne / (double) sizeXcoord) * mainWidth;
-            double framePointTwo = ((double) (rawXCoordTwo) / (double) sizeXcoord) * mainWidth;
-            
-            double valuePointOne = mainHeight
-                    - ((double) (rawYCoordOne - minYcoord) / (double) sizeYcoord) * mainHeight;
-            double valuePointTwo = mainHeight
-                    - ((double) (rawYCoordTwo - minYcoord) / (double) sizeYcoord) * mainHeight;
-
-            g2D.drawLine((int) framePointOne, (int) valuePointOne, (int) framePointTwo, (int) valuePointTwo);
-
-        }
-
+        /*
+         * for (int j = 0; j < rawXCoordOneList.size(); j++) {
+         * 
+         * rawXCoordOne = (Double) rawXCoordOneList.get(j);
+         * rawXCoordTwo = (Double) rawXCoordTwoList.get(j);
+         * rawYCoordOne = (Double) rawYCoordOneList.get(j);
+         * rawYCoordTwo = (Double) rawYCoordTwoList.get(j);
+         * 
+         * double framePointOne = ((double) rawXCoordOne / (double) sizeXcoord) *
+         * mainWidth;
+         * double framePointTwo = ((double) (rawXCoordTwo) / (double) sizeXcoord) *
+         * mainWidth;
+         * 
+         * double valuePointOne = mainHeight
+         * - ((double) (rawYCoordOne - minYcoord) / (double) sizeYcoord) * mainHeight;
+         * double valuePointTwo = mainHeight
+         * - ((double) (rawYCoordTwo - minYcoord) / (double) sizeYcoord) * mainHeight;
+         * 
+         * g2D.drawLine((int) framePointOne, (int) valuePointOne, (int) framePointTwo,
+         * (int) valuePointTwo);
+         * 
+         * }
+         */
     }
 
     private void addLabelsXAxis() {
 
-        double splitLabelsNum = sizeXcoord/splitsAmountX;
+        double splitLabelsNum = sizeXcoord / splitsAmountX;
 
         for (int i = 0; i < splitsAmountX; i++) {
-            g2D.drawString(String.format("%.2f %s", splitLabelsNum*i, "m"), (int) Math.round(xPadding + splitOffsetX * i), mainPanelHeight + yPadding/2 );
+            g2D.drawString(String.format("%.2f %s", splitLabelsNum * i, "m"),
+                    (int) Math.round(xPadding + splitOffsetX * i), mainPanelHeight + yPadding / 2);
         }
 
     }
@@ -137,7 +184,7 @@ public class LineGraph extends AnalysisGraphPanel {
 
         xPadding = 70;
 
-        double splitsLabelsNum = sizeYcoord/splitsAmountY;
+        double splitsLabelsNum = sizeYcoord / splitsAmountY;
 
         double multiplier = 1;
 
@@ -149,7 +196,8 @@ public class LineGraph extends AnalysisGraphPanel {
         }
 
         for (int i = 0; i <= splitsAmountY; i++) {
-            g2D.drawString(String.format("%.2f %s", multiplier*splitsLabelsNum*(splitsAmountY-i), variableUnit), 0, (int) Math.round(splitOffsetY*i));
+            g2D.drawString(String.format("%.2f %s", multiplier * splitsLabelsNum * (splitsAmountY - i), variableUnit),
+                    0, (int) Math.round(splitOffsetY * i));
         }
 
     }
