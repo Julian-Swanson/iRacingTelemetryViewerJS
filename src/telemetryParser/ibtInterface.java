@@ -278,7 +278,7 @@ public class IBTInterface {
 
             if (count < currentLap) {
                 count = currentLap;
-                addLapToLapString(i-1, valid);
+                addLapToLapString(i, valid);
                 lapsArray.get(arrayCount).setLapEndFrame(i-1);
                 valid = true;
                 ++arrayCount;
