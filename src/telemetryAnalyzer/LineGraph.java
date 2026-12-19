@@ -3,7 +3,7 @@ package telemetryAnalyzer;
 import java.util.ArrayList;
 
 import Main.MainSource;
-
+import javax.swing.Timer;
 import java.awt.*;
 
 import telemetryParser.IBTVariable;
@@ -23,6 +23,9 @@ public class LineGraph extends AnalysisGraphPanel {
         this.variable = variable;
         xPadding = 20;
         yPadding = 20;
+
+        new Timer(50, this).start();;
+
     }
 
     @Override
@@ -39,6 +42,7 @@ public class LineGraph extends AnalysisGraphPanel {
         configureXAxisPanel();
         configureYAxisPanel();
         configureMainPanel();
+        pointer();
 
     }
 
@@ -148,11 +152,22 @@ public class LineGraph extends AnalysisGraphPanel {
         int i = (int) Math.round((minYcoord / sizeYcoord) * splitsAmountY);
 
         while (i < splitsAmountY) {
-
             g2D.drawString(String.format("%.2f %s", multiplier * maxYcoord - multiplier * splitsLabelsNum * i, variableUnit),
                     0, (int) Math.round(splitOffsetY * i));
             i++;
-            // ahhh almost almost
+        }
+
+    }
+
+    private void pointer() {
+
+        Point p = MouseInfo.getPointerInfo().getLocation();
+
+        g2D.translate(-mainPanel.getX(), -mainPanel.getY());
+
+        if ((p.x > mainPanel.getX() && p.x < mainPanel.getWidth() + xPadding) && (p.y > mainPanel.getY() && p.y < mainPanel.getHeight())) {
+            g2D.setColor(Color.BLACK);
+            g2D.drawLine(p.x, mainPanel.getY(), p.x, mainPanel.getHeight());
         }
 
     }
