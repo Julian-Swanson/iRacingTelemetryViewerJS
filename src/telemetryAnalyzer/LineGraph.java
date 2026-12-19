@@ -146,12 +146,10 @@ public class LineGraph extends AnalysisGraphPanel {
         }
 
         int i = (int) Math.round((minYcoord / sizeYcoord) * splitsAmountY);
-        int max = (int) Math.round((maxXcoord / sizeYcoord) * splitsAmountY);
-        int j = 0;
 
         while (i < splitsAmountY) {
 
-            g2D.drawString(String.format("%.2f %s", maxYcoord - multiplier * splitsLabelsNum * i, variableUnit),
+            g2D.drawString(String.format("%.2f %s", multiplier * maxYcoord - multiplier * splitsLabelsNum * i, variableUnit),
                     0, (int) Math.round(splitOffsetY * i));
             i++;
             // ahhh almost almost
