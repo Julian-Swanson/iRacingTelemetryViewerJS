@@ -1,6 +1,7 @@
 package telemetryParser;
 
 import java.awt.Color;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 public class Lap {
@@ -116,5 +117,15 @@ public class Lap {
         this.lapColor = lapColor;
 
     }
+
+    public void setXYArrayLists(ArrayList<Object> rawXCoordOneList, ArrayList<Object> rawXCoordTwoList,
+            ArrayList<Object> rawYCoordOneList, ArrayList<Object> rawYCoordTwoList) {
+/*
+                this.rawXCoordOneList = rawXCoordOneList;
+                this.rawXCoordTwoList = rawXCoordTwoList;
+                this.rawYCoordOneList = rawYCoordOneList;
+                this.rawYCoordTwoList = rawYCoordTwoList;
+ */
+            }
 
 }
